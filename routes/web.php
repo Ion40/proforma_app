@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\OrdenCompraController;
+use App\Http\Controllers\UsuariosController;
+use App\Http\Controllers\VendedoresController;
 
 Route::get('/', [AuthenticatedSessionController::class, 'create']);
 
@@ -19,6 +21,18 @@ Route::middleware('auth')->group(function () {
     Route::prefix("Proformas")->controller(OrdenCompraController::class)->group(function () {
         Route::get("/", "index")->name("proformas.index");
     });
+
+    Route::prefix("Usuarios")->controller(UsuariosController::class)->group(function () {
+        Route::get("/", "index")->name("usuarios.index");
+        Route::post("/store", "store")->name("usuarios.store");
+    });
+
+    Route::prefix("Vendedores")->controller(VendedoresController::class)->group(function () {
+        Route::get("/", "index")->name("vendedores.index");
+    });
+
+
+
 });
 
 

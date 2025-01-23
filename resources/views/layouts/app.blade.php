@@ -9,6 +9,7 @@
 
         <!-- Fonts -->
         <link rel="stylesheet" href="{{asset("/css/select2.css")}}">
+        <link rel="stylesheet" href="{{asset("/css/sweetalert2.css")}}">
         <link rel="stylesheet" href="{{asset("/css/light.css")}}" />
         <link rel="stylesheet" href="{{asset("/css/app.css")}}" />
 
@@ -76,10 +77,26 @@
                                     Lista de Ordenes</a></li>
                             </ul>
                         </li>
-
                         <li class="sidebar-item">
-                            <a class='sidebar-link' href="{{ route('profile.edit') }}">
-                                <i class="align-middle" data-feather="user"></i> <span class="align-middle">Perfil</span>
+                            <a data-bs-target="#users" data-bs-toggle="collapse" class="sidebar-link collapsed">
+                                <i class="align-middle" data-feather="user"></i> <span class="align-middle">Usuarios</span>
+                            </a>
+                            <ul id="users" class="sidebar-dropdown list-unstyled collapse " data-bs-parent="#sidebar">
+                                <li class="sidebar-item">
+                                    <a class='sidebar-link' href="{{ route('profile.edit') }}">
+                                        Perfil
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a class='sidebar-link' href="{{ route('usuarios.index') }}">
+                                        Usuarios
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class='sidebar-link' href="{{ route('vendedores.index') }}">
+                                <i class="align-middle" data-feather="users"></i> <span class="align-middle">Vendedores</span>
                             </a>
                         </li>
                     </ul>
@@ -143,5 +160,6 @@
         <script src="{{asset("/js/jquery.js")}}"></script>
         <script src="{{asset("/js/app_config.js")}}"></script>
         <script src="{{asset("/js/select2.js")}}"></script>
+        <script src="{{asset("/js/sweetalert2.js")}}"></script>
     </body>
 </html>

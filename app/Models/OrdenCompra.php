@@ -1,0 +1,30 @@
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class OrdenCompra extends Model
+{
+    use HasFactory;
+
+    protected $table = 'ordenescompra';
+
+    protected $fillable = [
+        "fecha_orden",
+        "id_vendedor",
+        "id_cliente",
+        "id_estado",
+        "tipo_venta",
+        "codigo",
+        "telefono",
+        "nombre_comercial",
+        "dueno",
+        "id_municipio",
+        "direccion",
+        "sector1",
+        "sector2",
+        "total_orden",
+    ];
+
+}

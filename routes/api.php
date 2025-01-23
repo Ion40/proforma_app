@@ -10,3 +10,6 @@ Route::get('/user', function (Request $request) {
 
 Route::post('/api_productos', [APIController::class, 'obtenerProductos'])->name('obtenerProductos');
 Route::post('/api_listas', [APIController::class, 'obtenerListas'])->name('obtenerListas');
+Route::post('/api_municipios', [APIController::class, 'obtenerMunicipios'])->name('obtenerMunicipios');
+Route::post('/api_save_order', [APIController::class, 'guardarOrdenCompra'])->name('guardarOrdenCompra');
+
