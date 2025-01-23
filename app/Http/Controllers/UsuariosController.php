@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Roles;
+use App\Models\User;
+use Exception;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class UsuariosController extends Controller
+{
+    public function index()
+    {
+        $users = User::join('roles', 'users.id_rol', '=', 'roles.id')
+                ->select('users.*', 'roles.nombre_rol as rol_nombre') // Selecciona los campos necesarios
+                ->get();
+        $roles = Roles::all();
+        return view('usuarios.index', compact('users', 'roles'));
+    }
+
+    public function store()
+    {
+        try {
+            $data = request()->all();
+             //VALIDAR CAMPOS CON VALIDATOR
+            $validator = Validator::make($data, [
+                'name' => 'required',
+                'email' => 'required',
+                'password' => 'required',
+                'password_confirmation' => 'required|same:password',
+                'roles' => 'required',
+            ], [
+                'name.required' => 'El nombre es obligatorio',
+                'email.required' => 'El email es obligatorio',
+                'password.required' => 'El password es obligatorio',
+                'password_confirmation.required' => 'El password es obligatorio',
+                'password_confirmation.same' => 'Los passwords no coinciden',
+                'roles.required' => 'El rol es obligatorio',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'status' => false,
+                    'error' => $validator->errors(),
+                    "message" => "Los campos marcados con color rojo son obligatorios"
+                ], 400)->setStatusCode(400);
+            }
+
+            DB::beginTransaction();
+            $user = User::create([
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'password' => Hash::make($data['password']),
+                'id_rol' => $data['roles'],
+            ]);
+            DB::commit();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Usuario creado correctamente',
+            ], 200)->setStatusCode(200);
+
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'status' => false,
+                'error' => $e->getMessage(),
+                "message" => "Error al crear el usuario"
+            ], 500)->setStatusCode(500);
+        }
+    }
+}

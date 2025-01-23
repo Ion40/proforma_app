@@ -35,90 +35,102 @@
     <div class="row">
 						<div class="col-xl-12">
 							<div class="mt-4 bg-gray">
-    <div class="card">
-        <h2 class="text-center card-header bg-dark text-white">Orden de Compra</h2>
-        <div class="card-body">
+    <div id="divForm">
+        <div class="card">
+            <h2 class="text-center card-header bg-dark text-white">Orden de Compra</h2>
+            <div class="card-body">
 
-            <!-- Encabezado -->
-            <div class="row mt-4">
-                <div class="col-md-3">
-                    <label for="dia" class="form-label ">Fecha Pedido</label>
-                    <input type="text" id="date" class="form-control form-control-sm" placeholder="Fecha">
-                </div>
-                <div class="col-md-5">
-                    <label for="mes" class="form-label">Vendedor</label>
-                    <input type="text" id="mes" class="form-control form-control-sm" placeholder="Vendedor">
-                </div>
-                <div class="col-md-4">
-                    <label class="form-label">Tipo/Venta</label>
-                    <br>
-                    <!-- radio buttons -->
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input rbtn-orange" type="radio" name="tipoVenta" id="contado" value="contado">
-                        <label class="form-check-label" for="contado">Contado</label>
+                <!-- Encabezado -->
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <label for="dia" class="form-label flatpickr-human">Fecha Pedido</label>
+                       <input type="text" class="form-control flatpickr-minimum flatpickr-input form-control-sm" id="date" placeholder="Select date.." readonly="readonly">
+                       <span></span>
                     </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="tipoVenta" id="credito" value="credito">
-                        <label class="form-check-label" for="credito">Credito</label>
+                    <div class="col-md-5">
+                        <label for="mes" class="form-label">Vendedor</label>
+                        <input type="hidden" id="vendedor" value="{{ $vendedores[0]->id }}">
+                        <input type="text" class="form-control form-control-sm" placeholder="Vendedor" value="{{ $vendedores[0]->vendedor }}" readonly>
+                        <span></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label id="tipoVenta" class="form-label">Tipo/Venta</label>
+                        <span></span>
+                        <br>
+                        <!-- radio buttons -->
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input rbtn-orange" type="radio" name="tipoVenta" id="contado"
+                                value="contado">
+                            <label class="form-check-label" for="contado">Contado</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="tipoVenta" id="credito" value="credito">
+                            <label class="form-check-label" for="credito">Credito</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card mt-4">
+            <div class="card-body">
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <label for="cod" class="form-label">Código</label>
+                        <input type="text" id="codigo" class="form-control form-control-sm" placeholder="Código">
+                        <span></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="numero" class="form-label">Tel: Cliente</label>
+                        <input type="text" id="telefono" class="form-control form-control-sm" placeholder="Número">
+                        <span></span>
+                    </div>
+                </div>
+
+                <!-- Información del cliente -->
+                <div class="row mt-2">
+                    <div class="col-md-5">
+                        <label for="nombreComercial" class="form-label">Nombre Comercial</label>
+                        <input type="text" id="nombreComercial" class="form-control form-control-sm"
+                            placeholder="Nombre Comercial">
+                            <span></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="dueno" class="form-label">Dueño</label>
+                        <input type="text" id="dueno" class="form-control form-control-sm" placeholder="Dueño">
+                        <span></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="ddlMunicipios" class="form-label">Municipio</label>
+                        <select name="" class="form-select form-control-select-sm choices-single" id="ddlMunicipios">
+                            <option value="" disabled selected>Seleccionar</option>
+                        </select>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-12">
+                        <label for="direccion" class="form-label">Dirección</label>
+                        <textarea name="" class="form-control form-control-sm" id="direccion"></textarea>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <label for="sector" class="form-label">Sector 1:</label>
+                        <input type="text" id="sector1" class="form-control form-control-sm" placeholder="Sector">
+                        <span></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="sector" class="form-label">Sector 2:</label>
+                        <input type="text" id="sector2" class="form-control form-control-sm" placeholder="Sector">
+                        <span></span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="card mt-4">
-        <div class="card-body">
-             <div class="row mt-4">
-                <div class="col-md-3">
-                    <label for="cod" class="form-label">Código</label>
-                    <input type="text" id="cod" class="form-control form-control-sm" placeholder="Código">
-                </div>
-                <div class="col-md-3">
-                    <label for="numero" class="form-label">Tel: Cliente</label>
-                    <input type="text" id="numero" class="form-control form-control-sm" placeholder="Número">
-                </div>
-             </div>
-
-            <!-- Información del cliente -->
-            <div class="row mt-2">
-                <div class="col-md-5">
-                    <label for="nombreComercial" class="form-label">Nombre Comercial</label>
-                    <input type="text" id="nombreComercial" class="form-control form-control-sm" placeholder="Nombre Comercial">
-                </div>
-                <div class="col-md-4">
-                    <label for="dueno" class="form-label">Dueño</label>
-                    <input type="text" id="dueno" class="form-control form-control-sm" placeholder="Dueño">
-                </div>
-                <div class="col-md-3">
-                    <label for="municipio" class="form-label">Municipio</label>
-                    <select name="" class="form-select form-control-select-sm choices-single" id="">
-                        <option value="" disabled selected>Seleccionar</option>
-                        <option value="1">Municipio 1</option>
-                        <option value="2">Municipio 2</option>
-                        <option value="3">Municipio 3</option>
-                        <option value="4">Municipio 4</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="row mt-2">
-                <div class="col-md-12">
-                    <label for="direccion" class="form-label">Dirección</label>
-                    <textarea name="" class="form-control form-control-sm" id=""></textarea>
-                </div>
-            </div>
-
-            <div class="row mt-2">
-                <div class="col-md-6">
-                    <label for="sector" class="form-label">Sector 1:</label>
-                    <input type="text" id="sector" class="form-control form-control-sm" placeholder="Sector">
-                </div>
-                <div class="col-md-6">
-                    <label for="sector" class="form-label">Sector 2:</label>
-                    <input type="text" id="sector" class="form-control form-control-sm" placeholder="Sector">
-                </div>
-            </div>
-        </div>
-        </div>
     <div id="divProductos" class="card mt-4">
         <div class="card-body">
             <div class="row mt-2">
@@ -133,58 +145,67 @@
                     <select name="" class="form-control choices-productos" id="ddlproductos" style="width: 100%;">
                         <option value="" disabled selected>Seleccionar</option>
                     </select>
+                    <input type="hidden" id="prodPrecio" value="">
                 </div>
                 <div class="col-md-4 col-sm-12 col-xs-12">
                     <label for="cantidad" class="form-label">Cantidad</label>
                     <div class="input-group">
-                        <input type="text" class="form-control" id="cantidad" placeholder="cantidad">
+                        <input type="number" min="1" class="form-control" id="cantidad" placeholder="cantidad">
                         <button id="btnInertProd" class="btn btn-dark" type="button"><i class="align-middle me-1"
                                 data-feather="shopping-cart"></i>
                             Insertar</button>
                     </div>
                     {{-- <button id="btnInertRow" class="btn btn-dark">Insertar Fila Vacía</button> --}}
                 </div>
-                <div class="col-md-4 col-sm-12 col-xs-12 mt-1">
-                    <label class="form-label">Descuento</label>
+            </div>
+            <div class="row mt-1">
+                <div class="col-md-3">
+                    <label class="form-label">Aplica Descuento?</label>
                     <br>
                     <!-- radio buttons -->
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input rbtn-orange" type="radio" name="descuento" id="conDescuento" value="true">
+                        <input class="form-check-input rbtn-orange" type="radio" name="descuentoCheck" id="conDescuento" value="si">
                         <label class="form-check-label" for="conDescuento">Si</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="descuento" id="sinDescuento" value="false">
+                        <input class="form-check-input" type="radio" name="descuentoCheck" id="sinDescuento" value="no">
                         <label class="form-check-label" for="sinDescuento">No</label>
                     </div>
+                </div>
+                <div class="col-md-3 col-sm-12 col-xs-12">
+                    <label for="descuento" class="form-label">Descuento</label>
+                    <input type="number" min="0" id="descuentoValue" class="form-control form-control-sm" placeholder="Número">
                 </div>
             </div>
 
             <!-- Tabla de productos -->
-            <div class="table-responsive mt-4">
-                <table class="table table-striped mb-0 table-sm">
+            <div class="table-responsive mt-4" style="max-height: 210px; overflow-y: auto;">
+                <table class="table table-striped mb-0 table-sm" id="tblProductos">
                     <thead>
-                    <tr class="text-center">
-                        <th>Cantidad</th>
-                        <th>Código</th>
-                        <th>Descripción</th>
-                        <th>UM</th>
-                        <th>Precio Unitario</th>
-                        <th>IVA</th>
-                        <th>Descuento</th>
-                        <th>Total</th>
-                    </tr>
+                        <tr class="text-center">
+                            <th>Cantidad</th>
+                            <th>Código</th>
+                            <th>Descripción</th>
+                            <th>UM</th>
+                            <th>PU</th>
+                            <th>IVA</th>
+                            <th>Descuento</th>
+                            <th>Total</th>
+                        </tr>
                     </thead>
                     <tbody id="clonParent">
-                    {{-- <tr class="clonElement">
-                        <td><input type="number" class="form-control form-control-sm" disabled placeholder="Cantidad"></td>
-                        <td><input type="text" class="form-control form-control-sm" disabled placeholder="Código"></td>
-                        <td><input type="text" class="form-control form-control-sm" disabled placeholder="Descripción"></td>
-                        <td><input type="text" class="form-control form-control-sm" disabled placeholder="UM"></td>
-                        <td><input type="number" class="form-control form-control-sm" disabled placeholder="Precio Unitario" step="0.01"></td>
-                        <td><input type="number" class="form-control form-control-sm" disabled placeholder="IVA" step="0.01"></td>
-                        <td><input type="number" class="form-control form-control-sm" disabled placeholder="Descuento" step="0.01"></td>
-                        <td><input type="number" class="form-control form-control-sm" disabled placeholder="Total" step="0.01"></td>
-                    </tr> --}}
+                        {{-- <tr class="clonElement">
+                            <td><input type="number" class="form-control form-control-sm" disabled placeholder="Cantidad"></td>
+                            <td><input type="text" class="form-control form-control-sm" disabled placeholder="Código"></td>
+                            <td><input type="text" class="form-control form-control-sm" disabled placeholder="Descripción"></td>
+                            <td><input type="text" class="form-control form-control-sm" disabled placeholder="UM"></td>
+                            <td><input type="number" class="form-control form-control-sm" disabled placeholder="Precio Unitario"
+                                    step="0.01"></td>
+                            <td><input type="number" class="form-control form-control-sm" disabled placeholder="IVA" step="0.01"></td>
+                            <td><input type="number" class="form-control form-control-sm" disabled placeholder="Descuento" step="0.01">
+                            </td>
+                            <td><input type="number" class="form-control form-control-sm" disabled placeholder="Total" step="0.01"></td>
+                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -199,33 +220,33 @@
                         <input type="number" id="totalFinal" class="form-control" placeholder="Total Final" step="0.01"> -->
                         <table>
                             <tr>
-                                <th><label for="subtotal" class="form-label">Descuento</label></th>
-                                <th></th>
-                                <th></th>
-                                <th colspan="2" class="left"> <input type="number" disabled id="descuento" class="form-control form-control-sm" placeholder="Descuento" step="0.01"></th>
-                            </tr>
-                            <tr>
-                                <th><label for="subtotal" class="form-label form-label-sm">Subtotal </label></th>
+                                <th><label for="subtotal" class="form-label form-label-sm text-end">Subtotal </label></th>
                                 <th></th>
                                 <th></th>
                                 <th colspan="2">
-                                    <input type="number" disabled id="subtotal" class="form-control form-control-sm" placeholder="Subtotal" step="0.01">
+                                    <input type="number" disabled id="subtotal" class="form-control form-control-sm text-end" placeholder="0" step="0.01">
                                 </th>
                             </tr>
                             <tr>
-                                <th><label for="subtotal" class="form-label form-label-sm">IVA </label></th>
+                                <th><label for="iva" class="form-label form-label-sm">IVA </label></th>
                                 <th></th>
                                 <th></th>
                                 <th colspan="3">
-                                    <input type="number" disabled id="subtotal" class="form-control form-control-sm" placeholder="Subtotal" step="0.01">
+                                    <input type="number" disabled id="iva" class="form-control form-control-sm text-end" placeholder="0" step="0.01">
                                 </th>
                             </tr>
                             <tr>
-                                <th><label for="subtotal" class="form-label form-label-sm">Total </label></th>
+                                <th><label for="descuento" class="form-label">Descuento</label></th>
+                                <th></th>
+                                <th></th>
+                                <th colspan="2" class="left"> <input type="number" disabled id="descuento" class="form-control form-control-sm text-end" placeholder="0" step="0.01"></th>
+                            </tr>
+                            <tr>
+                                <th><label for="Total" class="form-label form-label-sm">Total </label></th>
                                 <th></th>
                                 <th></th>
                                 <th colspan="2">
-                                    <input type="number" disabled id="subtotal" class="form-control form-control-sm" placeholder="Subtotal" step="0.01">
+                                    <input type="number" disabled id="Total" class="form-control form-control-sm text-end" placeholder="0" step="0.01">
                                 </th>
                             </tr>
                         </table>
@@ -246,6 +267,8 @@
 <script>
     const api_productos = "{{ route('obtenerProductos') }}";
     const api_listas = "{{ route('obtenerListas') }}";
+    const api_municipios = "{{ route('obtenerMunicipios') }}";
+    const api_guardar = "{{ route('guardarOrdenCompra') }}";
 </script>
 <script type="module" src="{{asset("/js/custom/orden_compra.js")}}"></script>
 </x-app-layout>
