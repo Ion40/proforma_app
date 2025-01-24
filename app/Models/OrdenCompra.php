@@ -11,6 +11,7 @@ class OrdenCompra extends Model
     protected $table = 'ordenescompra';
 
     protected $fillable = [
+        "id_orden",
         "fecha_orden",
         "id_vendedor",
         "id_cliente",
