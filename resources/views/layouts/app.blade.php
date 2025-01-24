@@ -73,7 +73,7 @@
                             </a>
                             <ul id="dashboards" class="sidebar-dropdown list-unstyled collapse " data-bs-parent="#sidebar">
                                 <li class="sidebar-item"><a class='sidebar-link' href='{{ route('proformas.index') }}'>Nueva Orden</a></li>
-                                <li class="sidebar-item"><a class='sidebar-link' href='dashboard-ecommerce.html'>
+                                <li class="sidebar-item"><a class='sidebar-link' href='{{ route('proformas.generarPDF',1) }}'>
                                     Lista de Ordenes</a></li>
                             </ul>
                         </li>

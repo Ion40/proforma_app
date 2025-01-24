@@ -12,4 +12,5 @@ Route::post('/api_productos', [APIController::class, 'obtenerProductos'])->name(
 Route::post('/api_listas', [APIController::class, 'obtenerListas'])->name('obtenerListas');
 Route::post('/api_municipios', [APIController::class, 'obtenerMunicipios'])->name('obtenerMunicipios');
 Route::post('/api_save_order', [APIController::class, 'guardarOrdenCompra'])->name('guardarOrdenCompra');
+Route::post('/api_obtener_clientes', [APIController::class, 'obtenerClientes'])->name('obtenerClientes');
 

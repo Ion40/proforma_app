@@ -50,6 +50,7 @@
                     <div class="col-md-5">
                         <label for="mes" class="form-label">Vendedor</label>
                         <input type="hidden" id="vendedor" value="{{ $vendedores[0]->id }}">
+                        <input type="hidden" id="rol" value=" {{ Auth::user()->id_rol }}">
                         <input type="text" class="form-control form-control-sm" placeholder="Vendedor" value="{{ $vendedores[0]->vendedor }}" readonly>
                         <span></span>
                     </div>
@@ -74,6 +75,13 @@
         <div class="card mt-4">
             <div class="card-body">
                 <div class="row mt-4">
+                    <div class="col-md-4">
+                        <label for="ddlClientes" class="form-label">Clientes</label>
+                        <select name="" class="form-select form-control-select-sm choices-single" id="ddlClientes">
+                            <option value="" disabled selected>Seleccionar</option>
+                        </select>
+                        <span></span>
+                    </div>
                     <div class="col-md-3">
                         <label for="cod" class="form-label">Código</label>
                         <input type="text" id="codigo" class="form-control form-control-sm" placeholder="Código">
@@ -269,6 +277,17 @@
     const api_listas = "{{ route('obtenerListas') }}";
     const api_municipios = "{{ route('obtenerMunicipios') }}";
     const api_guardar = "{{ route('guardarOrdenCompra') }}";
+    const api_get_clientes = "{{ route('obtenerClientes') }}";
+
+    function openPDF(id_orden) {
+         let api_pdf = `{{ route('proformas.generarPDF', ':id_orden') }}`;
+        api_pdf = api_pdf.replace(':id_orden', id_orden);
+        let params = `scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=0,height=0,left=-500,top=-500`;
+        var newWindow = open(api_pdf, 'PDF', params);
+        // setTimeout(function () {
+        //     newWindow.close();
+        // }, 3000);
+    }
 </script>
 <script type="module" src="{{asset("/js/custom/orden_compra.js")}}"></script>
 </x-app-layout>

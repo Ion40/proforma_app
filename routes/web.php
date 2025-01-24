@@ -20,6 +20,7 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix("Proformas")->controller(OrdenCompraController::class)->group(function () {
         Route::get("/", "index")->name("proformas.index");
+        Route::get("/generarPDF/{id_orden}", "generarPDF")->name("proformas.generarPDF");
     });
 
     Route::prefix("Usuarios")->controller(UsuariosController::class)->group(function () {
