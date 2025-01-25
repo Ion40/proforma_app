@@ -518,9 +518,12 @@ function addProduct(...args) {
     } else {
         //Validar si se ingreso una cantidad
         if (cantidad > 0) {
+            let IVA_value = 0.15;
             let total = (cantidad * precio).toFixed(2);
-            let IVA = (total * 0.15).toFixed(2);
-            let descuentoVal = descuento === "si" ? descuentoValue : 0;
+            let descuentoVal = descuento === "si"
+                ? (descuentoValue / 100) * total
+                : 0;
+             let IVA = (total - descuentoVal) * IVA_value;
 
             span.classList.add("badge", "badge-circle", "badge-danger", "ms-2", "spanDelete");
             span.style.cursor = 'pointer'
@@ -535,8 +538,8 @@ function addProduct(...args) {
                             <td><input type="text" class="form-control form-control-sm" disabled placeholder="Descripción" value="${Descripción}"></td>
                             <td><input type="text" class="form-control form-control-sm" disabled placeholder="UM" value="${um}"></td>
                             <td><input type="number" class="form-control form-control-sm" disabled placeholder="Precio Unitario" step="0.01" value="${precio}"></td>
-                            <td><input type="number" class="form-control form-control-sm iva" disabled placeholder="IVA" step="0.01" value="${IVA}"></td>
-                            <td><input type="number" class="form-control form-control-sm descuento" disabled placeholder="Descuento" step="0.01" value="${descuentoVal}"></td>
+                            <td><input type="number" class="form-control form-control-sm iva" disabled placeholder="IVA" step="0.01" value="${IVA.toFixed(2)}"></td>
+                            <td><input type="number" class="form-control form-control-sm descuento" disabled placeholder="Descuento" step="0.01" value="${descuentoVal.toFixed(2)}"></td>
                             <td><input type="number" class="form-control form-control-sm total" disabled placeholder="Total" step="0.01" value="${total}"></td>
                             <td>${span.outerHTML}</td>
                         </tr>`;
@@ -578,7 +581,7 @@ function calculaTotal() {
     d.getElementById("subtotal").value = total;
     d.getElementById("iva").value = iva;
     d.getElementById("descuento").value = descuento;
-    d.getElementById("Total").value = total + iva - descuento;
+    d.getElementById("Total").value = total - descuento + iva;
 }
 
 function guardarOrdenCompra() {

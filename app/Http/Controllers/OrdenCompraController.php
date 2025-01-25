@@ -34,9 +34,6 @@ class OrdenCompraController extends Controller
                     ->get();
 
          return view('orden_compra.pdf', compact('ordenes', 'detalles'));
-        //  $pdf = PDF::loadView('orden_compra.pdf', compact('ordenes', 'detalles'));
-        //  return $pdf->stream('orden-compra.pdf');
-         //return $pdf->download('orden_compra.pdf');
     }
 
 }

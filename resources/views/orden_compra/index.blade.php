@@ -181,7 +181,7 @@
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-12 col-xs-12">
-                    <label for="descuento" class="form-label">Descuento</label>
+                    <label for="descuento" class="form-label">% Descuento</label>
                     <input type="number" min="0" id="descuentoValue" class="form-control form-control-sm" placeholder="Número">
                 </div>
             </div>
@@ -196,7 +196,7 @@
                             <th>Descripción</th>
                             <th>UM</th>
                             <th>PU</th>
-                            <th>IVA</th>
+                            <th>IVA (15%)</th>
                             <th>Descuento</th>
                             <th>Total</th>
                         </tr>
