@@ -21,14 +21,14 @@
                                     <tbody>
 
                                         @foreach ($vendedores as $vendedor)
-                                        <tr>
-                                            <td>{{ $vendedor->vendedor }}</td>
-                                            <td>{{ $vendedor->estatus}}</td>
-                                            <td>
-                                                {{-- <a href="{{ route('vendedores.edit', $vendedor->id) }}" class="btn btn-warning">Editar</a>
-                                                <a href="{{ route('vendedores.destroy', $vendedor->id) }}" class="btn btn-danger">Eliminar</a> --}}
-                                            </td>
-                                        </tr>
+                                            <tr>
+                                                <td>{{ $vendedor->vendedor }}</td>
+                                                <td>{{$vendedor->estatus}}</td>
+                                                <td>
+                                                    {{-- <a href="{{ route('vendedores.edit', $vendedor->id) }}" class="btn btn-warning">Editar</a>
+                                                    <a href="{{ route('vendedores.destroy', $vendedor->id) }}" class="btn btn-danger">Eliminar</a> --}}
+                                                </td>
+                                            </tr>
                                         @endforeach
                                     </tbody>
                                 </table>

@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="row">
-        <div class="col-xl-12"></div>
+        <div class="col-xl-12">
         <div class="mt-4 bg-gray">
             <div class="row">
                 <div class="col-xl-12 col-lg-12">
@@ -30,7 +30,9 @@
                                                 <td>{{ $user->email }}</td>
                                                 <td>{{ $user->rol_nombre}}</td>
                                                 <td>{{ $user->created_at }}</td>
-                                         @endforeach
+                                                <td></td>
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>

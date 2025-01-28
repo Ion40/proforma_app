@@ -24,8 +24,9 @@ class OrdenCompraController extends Controller
     {
         $ordenes = OrdenCompra::where('id_orden', $id)
             ->join('vendedores', 'ordenescompra.id_vendedor', '=', 'vendedores.id')
+            ->join('departamentos', 'ordenescompra.id_departamento', '=', 'departamentos.id')
             ->join('municipios', 'ordenescompra.id_municipio', '=', 'municipios.id')
-            ->select('ordenescompra.*', 'vendedores.vendedor as vendedor_nombre', 'municipios.municipio as municipio_nombre')
+            ->select('ordenescompra.*', 'vendedores.vendedor as vendedor_nombre', 'municipios.municipio as municipio_nombre','vendedores.id as id_vendedor', 'departamentos.nombre as departamento')
             ->get();
 
 
@@ -34,6 +35,19 @@ class OrdenCompraController extends Controller
                     ->get();
 
          return view('orden_compra.pdf', compact('ordenes', 'detalles'));
+    }
+
+    public function ocLista()
+    {
+        DB::enableQueryLog();
+        $ordenes = OrdenCompra::join('vendedores', 'ordenescompra.id_vendedor', '=', 'vendedores.id')
+        ->join('estados_oc', 'estados_oc.id_estado', '=', 'ordenescompra.id_estado',)
+        ->where('vendedores.id_user', auth()->user()->id)
+        ->select('ordenescompra.*', 'vendedores.vendedor as vendedor_nombre','estados_oc.badge_estado as estado')
+        ->get();
+
+        //dd(DB::getQueryLog());
+        return view('orden_compra.oc_lista', compact('ordenes'));
     }
 
 }

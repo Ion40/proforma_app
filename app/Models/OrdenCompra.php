@@ -21,11 +21,13 @@ class OrdenCompra extends Model
         "telefono",
         "nombre_comercial",
         "dueno",
+        "id_departamento",
         "id_municipio",
         "direccion",
         "sector1",
         "sector2",
         "total_orden",
+        "datos_adicionales"
     ];
 
 }
