@@ -10,6 +10,7 @@
         <!-- Fonts -->
         <link rel="stylesheet" href="{{asset("/css/select2.css")}}">
         <link rel="stylesheet" href="{{asset("/css/sweetalert2.css")}}">
+        <link rel="stylesheet" href="{{asset("/css/datatables.min.css")}}">
         <link rel="stylesheet" href="{{asset("/css/light.css")}}" />
         <link rel="stylesheet" href="{{asset("/css/app.css")}}" />
 
@@ -63,43 +64,71 @@
                         </div>
                     </div>
 
-                    <ul class="sidebar-nav">
-                        <li class="sidebar-header">
-                            Pages
-                        </li>
-                        <li class="sidebar-item">
-                            <a data-bs-target="#dashboards" data-bs-toggle="collapse" class="sidebar-link collapsed">
-                                <i class="align-middle" data-feather="book-open"></i> <span class="align-middle">Ordene Compra</span>
-                            </a>
-                            <ul id="dashboards" class="sidebar-dropdown list-unstyled collapse " data-bs-parent="#sidebar">
-                                <li class="sidebar-item"><a class='sidebar-link' href='{{ route('proformas.index') }}'>Nueva Orden</a></li>
-                                <li class="sidebar-item"><a class='sidebar-link' href='{{ route('proformas.generarPDF',1) }}'>
-                                    Lista de Ordenes</a></li>
-                            </ul>
-                        </li>
-                        <li class="sidebar-item">
-                            <a data-bs-target="#users" data-bs-toggle="collapse" class="sidebar-link collapsed">
-                                <i class="align-middle" data-feather="user"></i> <span class="align-middle">Usuarios</span>
-                            </a>
-                            <ul id="users" class="sidebar-dropdown list-unstyled collapse " data-bs-parent="#sidebar">
-                                <li class="sidebar-item">
-                                    <a class='sidebar-link' href="{{ route('profile.edit') }}">
-                                        Perfil
-                                    </a>
+                    @if (Auth::user()->id_rol == 1)
+                        <ul class="sidebar-nav">
+                            <li class="sidebar-header">
+                                Módulos
+                            </li>
+                            <li class="sidebar-item">
+                                <a data-bs-target="#users" data-bs-toggle="collapse" class="sidebar-link collapsed">
+                                    <i class="align-middle" data-feather="user"></i> <span class="align-middle">Usuarios</span>
+                                </a>
+                                <ul id="users" class="sidebar-dropdown list-unstyled collapse " data-bs-parent="#sidebar">
+                                    <li class="sidebar-item">
+                                        <a class='sidebar-link' href="{{ route('profile.edit') }}">
+                                            Perfil
+                                        </a>
+                                    </li>
+                                    <li class="sidebar-item">
+                                        <a class='sidebar-link' href="{{ route('usuarios.index') }}">
+                                            Usuarios
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="sidebar-item">
+                                <a class='sidebar-link' href="{{ route('clientes.index') }}">
+                                    <i class="align-middle" data-feather="users"></i> <span class="align-middle">Clientes</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a class='sidebar-link' href="{{ route('vendedores.index') }}">
+                                    <i class="align-middle" data-feather="dollar-sign"></i> <span class="align-middle">Vendedores</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a data-bs-target="#dashboards" data-bs-toggle="collapse" class="sidebar-link collapsed">
+                                    <i class="align-middle" data-feather="shopping-cart"></i> <span class="align-middle">Ordene Compra</span>
+                                </a>
+                                <ul id="dashboards" class="sidebar-dropdown list-unstyled collapse " data-bs-parent="#sidebar">
+                                    <li class="sidebar-item"><a class='sidebar-link' href='{{ route('proformas.index') }}'>Nueva Orden</a></li>
+                                    <li class="sidebar-item"><a class='sidebar-link' href='{{ route('proformas.listas') }}'>
+                                            Lista de Ordenes</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    @else
+                        <ul class="sidebar-nav">
+                                <li class="sidebar-header">
+                                    Módulos
                                 </li>
                                 <li class="sidebar-item">
-                                    <a class='sidebar-link' href="{{ route('usuarios.index') }}">
-                                        Usuarios
+                                            <a class='sidebar-link' href="{{ route('profile.edit') }}">
+                                            <i class="align-middle" data-feather="user"></i> <span>Perfil</span>
+                                            </a>
+                                        </li>
+                                <li class="sidebar-item">
+                                    <a data-bs-target="#dashboards" data-bs-toggle="collapse" class="sidebar-link collapsed">
+                                        <i class="align-middle" data-feather="shopping-cart"></i> <span class="align-middle">Ordene Compra</span>
                                     </a>
+                                    <ul id="dashboards" class="sidebar-dropdown list-unstyled collapse " data-bs-parent="#sidebar">
+                                        <li class="sidebar-item"><a class='sidebar-link' href='{{ route('proformas.index') }}'>Nueva Orden</a></li>
+                                        <li class="sidebar-item"><a class='sidebar-link' href='{{ route('proformas.listas') }}'>
+                                                Lista de Ordenes</a></li>
+                                    </ul>
                                 </li>
                             </ul>
-                        </li>
-                        <li class="sidebar-item">
-                            <a class='sidebar-link' href="{{ route('vendedores.index') }}">
-                                <i class="align-middle" data-feather="users"></i> <span class="align-middle">Vendedores</span>
-                            </a>
-                        </li>
-                    </ul>
+                    @endif
                 </div>
             </nav>
 
@@ -153,6 +182,27 @@
         </div>
 
         <script>
+            const language_datatable = {
+                    "decimal": "",
+                    "emptyTable": "No hay información",
+                    "info": "Mostrando _START_ a _END_ de _TOTAL_ Entradas",
+                    "infoEmpty": "Mostrando 0 a 0 de 0 Entradas",
+                    "infoFiltered": "(Filtrado de _MAX_ total entradas)",
+                    "infoPostFix": "",
+                    "thousands": ",",
+                    "lengthMenu": "Mostrar _MENU_ Entradas",
+                    "loadingRecords": "Cargando...",
+                    "processing": "Procesando...",
+                    "search": "Buscar:",
+                    "zeroRecords": "Sin resultados encontrados",
+                    "paginate": {
+                        "first": "Primero",
+                        "last": "Ultimo",
+                        "next": "Siguiente",
+                        "previous": "Anterior"
+                    }
+                };
+
             const header = { 'X-CSRF-TOKEN': "{{csrf_token()}}" };
         </script>
         <script src="{{asset("/js/app.js")}}"></script>
@@ -161,5 +211,6 @@
         <script src="{{asset("/js/app_config.js")}}"></script>
         <script src="{{asset("/js/select2.js")}}"></script>
         <script src="{{asset("/js/sweetalert2.js")}}"></script>
+        <script src="{{asset("/js/datatables.min.js")}}"></script>
     </body>
 </html>

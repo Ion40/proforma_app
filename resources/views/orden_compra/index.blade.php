@@ -50,7 +50,7 @@
                     <div class="col-md-5">
                         <label for="mes" class="form-label">Vendedor</label>
                         <input type="hidden" id="vendedor" value="{{ $vendedores[0]->id }}">
-                        <input type="hidden" id="rol" value=" {{ Auth::user()->id_rol }}">
+                        <input type="hidden" id="rol" value="{{ Auth::user()->id_rol }}">
                         <input type="text" class="form-control form-control-sm" placeholder="Vendedor" value="{{ $vendedores[0]->vendedor }}" readonly>
                         <span></span>
                     </div>
@@ -96,7 +96,7 @@
 
                 <!-- Información del cliente -->
                 <div class="row mt-2">
-                    <div class="col-md-5">
+                    <div class="col-md-4">
                         <label for="nombreComercial" class="form-label">Nombre Comercial</label>
                         <input type="text" id="nombreComercial" class="form-control form-control-sm"
                             placeholder="Nombre Comercial">
@@ -107,6 +107,20 @@
                         <input type="text" id="dueno" class="form-control form-control-sm" placeholder="Dueño">
                         <span></span>
                     </div>
+                    <div class="col-md-4">
+                        <label for="tipo" class="form-label">Tipo Cliente</label>
+                        <input type="text" id="tipo" class="form-control form-control-sm" placeholder="Dueño">
+                        <span></span>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-3">
+                        <label for="ddlDepartamento" class="form-label">Departamento</label>
+                        <select name="" class="form-select form-control-select-sm choices-single" id="ddlDepartamento">
+                            <option value="" disabled selected>Seleccionar</option>
+                        </select>
+                        <span></span>
+                    </div>
                     <div class="col-md-3">
                         <label for="ddlMunicipios" class="form-label">Municipio</label>
                         <select name="" class="form-select form-control-select-sm choices-single" id="ddlMunicipios">
@@ -114,25 +128,16 @@
                         </select>
                         <span></span>
                     </div>
+                    <div class="col-md-6">
+                        <label for="datos_adicionales" class="form-label">Datos Adicionales:</label>
+                        <textarea name="" class="form-control form-control-sm" id="datos_adicionales"></textarea>
+                        <span></span>
+                    </div>
                 </div>
-
                 <div class="row mt-2">
                     <div class="col-md-12">
                         <label for="direccion" class="form-label">Dirección</label>
                         <textarea name="" class="form-control form-control-sm" id="direccion"></textarea>
-                        <span></span>
-                    </div>
-                </div>
-
-                <div class="row mt-2">
-                    <div class="col-md-6">
-                        <label for="sector" class="form-label">Sector 1:</label>
-                        <input type="text" id="sector1" class="form-control form-control-sm" placeholder="Sector">
-                        <span></span>
-                    </div>
-                    <div class="col-md-6">
-                        <label for="sector" class="form-label">Sector 2:</label>
-                        <input type="text" id="sector2" class="form-control form-control-sm" placeholder="Sector">
                         <span></span>
                     </div>
                 </div>
@@ -181,7 +186,7 @@
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-12 col-xs-12">
-                    <label for="descuento" class="form-label">Descuento</label>
+                    <label for="descuento" class="form-label">% Descuento</label>
                     <input type="number" min="0" id="descuentoValue" class="form-control form-control-sm" placeholder="Número">
                 </div>
             </div>
@@ -196,7 +201,7 @@
                             <th>Descripción</th>
                             <th>UM</th>
                             <th>PU</th>
-                            <th>IVA</th>
+                            <th>IVA (15%)</th>
                             <th>Descuento</th>
                             <th>Total</th>
                         </tr>
@@ -264,7 +269,9 @@
 
             <!-- Botón Guardar -->
             <div class="col mt-3">
-                <button id="btnGuardarProforma" class="btn btn-dark">Crear Orden de Compra</button>
+                <button id="btnGuardarProforma" class="btn btn-dark">
+                   <i class="align-middle me-1" data-feather="save"></i>
+                    Crear Orden de Compra</button>
             </div>
         </div>
     </div>
@@ -275,6 +282,7 @@
 <script>
     const api_productos = "{{ route('obtenerProductos') }}";
     const api_listas = "{{ route('obtenerListas') }}";
+    const api_departamentos = "{{ route('obtenerDepartamentos') }}";
     const api_municipios = "{{ route('obtenerMunicipios') }}";
     const api_guardar = "{{ route('guardarOrdenCompra') }}";
     const api_get_clientes = "{{ route('obtenerClientes') }}";

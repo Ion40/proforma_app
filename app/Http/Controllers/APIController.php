@@ -101,17 +101,54 @@ class APIController extends Controller
         }
     }
 
+    public function obtenerDepartamentos(Request $request): JsonResponse{
+        try {
+            DB::enableQueryLog();
+
+            $datos = $request->input('q');
+            //$idCliente = $request->input('id_cliente');
+
+            $departamentos = DB::table('ordenescomprasdb.departamentos as d')
+                ->select(
+                    'd.id',
+                    'd.nombre',
+                );
+
+            if($datos != null && isEmpty($datos)){
+                $departamentos->where('d.nombre', 'like', '%' . $datos . '%');
+            }
+
+            $result = $departamentos->take(50)->get();
+            $arr = [];
+
+            foreach ($result as $key => $value) {
+                $arr[$key] = [
+                    'id' => $value->id,
+                    'name' => $value->nombre
+                ];
+            }
+
+            return response()->json($arr, 200)->setStatusCode(200);
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => 'Error al obtener los departamentos',
+                'message' => $e->getMessage()
+            ], 500)->setStatusCode(500);
+        }
+    }
+
     public function obtenerMunicipios(Request $request): JsonResponse{
         try {
             DB::enableQueryLog();
 
             $datos = $request->input('q');
-
+            $idDepto = $request->input('id_departamento');
             $municipios = DB::table('ordenescomprasdb.municipios as p')
                 ->select(
                     'p.id',
                     'p.municipio',
-                );
+                )
+                ->where('p.departamento_id', $idDepto);
 
             if($datos != null && isEmpty($datos)){
                 $municipios->where('p.municipio', 'like', '%' . $datos . '%');
@@ -148,23 +185,26 @@ class APIController extends Controller
             $offset = ($page - 1) * $limit; // Offset
 
             $municipios = DB::table('ordenescomprasdb.clientes as c')
+                ->where('c.estatus', '=', 'ACTIVO')
                 ->select(
                     'c.nombre_comercial',
+                    'c.codigo_cliente',
                     'c.nombre_actual',
                     'c.telefono',
                     'c.direccion',
                     'c.id',
-                    'sector1',
-                    'sector2'
+                    'c.tipo_cliente',
+                    'c.id_departamento',
+                    'c.id_municipio',
                 );
 
 
-             if ($idRol == 2) {
+             if ($idRol == "2") {
                  $municipios->where('c.vendedor_asignado', $idVendedor);
              }
 
             if($datos != null && isEmpty($datos)){
-                $municipios->andWhere('c.nombre_actual', 'like', '%' . $datos . '%');
+                $municipios->where('c.nombre_actual', 'like', '%' . $datos . '%');
             }
 
             $result = $municipios->offset($offset)->take($limit)->get();
@@ -174,11 +214,53 @@ class APIController extends Controller
                 $arr[$key] = [
                     'id' => $value->id,
                     'name' => $value->nombre_actual,
+                    'code' => $value->codigo_cliente,
                     'comercial' => $value->nombre_comercial,
                     'telefono' => $value->telefono != null ? $value->telefono : '-',
                     'direccion' => $value->direccion != null ? $value->direccion : '-',
-                    'sector1' => $value->sector1 != null ? $value->sector1 : '-',
-                    'sector2' => $value->sector2 != null ? $value->sector2 : '-'
+                    'tipo_cliente' => $value->tipo_cliente != null ? $value->tipo_cliente : '-',
+                    'departamento' => $value->id_departamento != null ? $value->id_departamento : '-',
+                    'municipio' => $value->id_municipio != null ? $value->id_municipio : '-'
+                ];
+            }
+
+            return response()->json($arr, 200)->setStatusCode(200);
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => 'Error al obtener los clientes',
+                'message' => $e->getMessage()
+            ], 500)->setStatusCode(500);
+        }
+    }
+
+
+    public function obtenerVendedores(Request $request): JsonResponse{
+        try {
+            DB::enableQueryLog();
+
+            $datos = $request->input('q');
+            $page = $request->input('page', 1); // Página actual
+            $limit = 50; // Cantidad de registros por página
+            $offset = ($page - 1) * $limit; // Offset
+
+            $vendedores = DB::table('ordenescomprasdb.vendedores as v')
+                ->where('v.estatus', '=', 'ACTIVO')
+                ->select(
+                    'v.id',
+                    'v.vendedor',
+                );
+
+            if($datos != null && isEmpty($datos)){
+                $vendedores->where('v.vendedor', 'like', '%' . $datos . '%');
+            }
+
+            $result = $vendedores->offset($offset)->take($limit)->get();
+            $arr = [];
+
+            foreach ($result as $key => $value) {
+                $arr[$key] = [
+                    'id' => $value->id,
+                    'name' => $value->vendedor
                 ];
             }
 
@@ -196,11 +278,13 @@ class APIController extends Controller
             $codigo = $request->input('codigo');
             $tipoVenta = $request->input('tipoVenta');
             $date = $request->input('date');
+            $ddlDepartamentos = $request->input('ddlDepartamentos');
             $ddlMunicipios = $request->input('ddlMunicipios');
             $dueno = $request->input('dueno');
             $nombreComercial = $request->input('nombreComercial');
-            $sector1 = $request->input('sector1');
-            $sector2 = $request->input('sector2');
+            $datos_adicionales = $request->input('datos_adicionales');
+            // $sector1 = $request->input('sector1');
+            // $sector2 = $request->input('sector2');
             $telefono = $request->input('telefono');
             $vendedor = $request->input('vendedor');
             $direccion = $request->input('direccion');
@@ -211,6 +295,7 @@ class APIController extends Controller
             $validator = Validator::make($request->all(), [
                 'codigo' => 'required',
                 'date' => 'required',
+                'ddlDepartamentos' => 'required',
                 'ddlMunicipios' => 'required',
                 'dueno' => 'required',
                 'nombreComercial' => 'required',
@@ -223,6 +308,7 @@ class APIController extends Controller
             ],[
                 'codigo.required' => 'El código es obligatorio',
                 'date.required' => 'La fecha es obligatoria',
+                'ddlDepartamentos.required' => 'El departamento es obligatorio',
                 'ddlMunicipios.required' => 'El municipio es obligatorio',
                 'dueno.required' => 'El dueño es obligatorio',
                 'nombreComercial.required' => 'El nombre comercial es obligatorio',
@@ -262,10 +348,12 @@ class APIController extends Controller
                 "telefono" => $telefono,
                 "nombre_comercial" => $nombreComercial,
                 "dueno" => $dueno,
+                "id_departamento" => $ddlDepartamentos,
                 "id_municipio" => $ddlMunicipios,
                 "direccion" => $direccion,
-                "sector1" => $sector1,
-                "sector2" => $sector2,
+                "datos_adicionales" => $datos_adicionales,
+                "sector1" => '',
+                "sector2" => '',
                 "total" => 0
             ])->id;
 

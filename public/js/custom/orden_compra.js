@@ -2,6 +2,7 @@ const d = document;
 let contador = 0, numArt = 2;
 const selectProductos = document.querySelector("#ddlproductos");
 const selectListas = document.querySelector("#ddlListaPrecios");
+const selectDepartamento = document.querySelector("#ddlDepartamento");
 const selectMunicipios = document.querySelector("#ddlMunicipios");
 const selectClientes = document.querySelector("#ddlClientes");
 let debounceTimer; //retrasa la ejecución de la búsqueda hasta que el usuario deja de escribir por un breve período de tiempo (por ejemplo, 300 ms).
@@ -9,6 +10,7 @@ let debounceTimer; //retrasa la ejecución de la búsqueda hasta que el usuario 
 const choicesListas = new Choices(selectListas, {
     placeholder: true,
     searchEnabled: true, // Habilitar búsqueda
+    removeItemButton: true, // Si tienes opciones seleccionables múltiples.
     placeholderValue: 'Seleccione una lista',
     searchPlaceholderValue: 'Escribe para buscar...',
     noResultsText: 'No se encontraron resultados',
@@ -21,6 +23,7 @@ const choicesListas = new Choices(selectListas, {
 
 const choices = new Choices(selectProductos, {
     placeholder: true,
+    removeItemButton: true, // Si tienes opciones seleccionables múltiples.
     searchEnabled: true, // Habilitar búsqueda
     placeholderValue: 'Seleccione un producto',
     searchPlaceholderValue: 'Escribe para buscar...',
@@ -34,9 +37,24 @@ const choices = new Choices(selectProductos, {
     allowHTML: true
 });
 
+const choicesDepartamentos = new Choices(selectDepartamento, {
+        placeholder: true,
+        removeItemButton: true, // Si tienes opciones seleccionables múltiples.
+        searchEnabled: true, // Habilitar búsqueda
+        placeholderValue: 'Seleccione una lista',
+        searchPlaceholderValue: 'Escribe para buscar...',
+        noResultsText: 'No se encontraron resultados',
+        itemSelectText: 'Presiona para seleccionar',
+        loadingText: 'Cargando...',
+        noChoicesText: 'No hay opciones para seleccionar',
+        maxItemCount: 5,
+        searchFloor: 2, // Buscar después de escribir al menos 2 caracteres
+});
+
 const choicesMunicipios = new Choices(selectMunicipios, {
     placeholder: true,
     searchEnabled: true, // Habilitar búsqueda
+    removeItemButton: true, // Si tienes opciones seleccionables múltiples.
     placeholderValue: 'Seleccione un municipio',
     searchPlaceholderValue: 'Escribe para buscar...',
     noResultsText: 'No se encontraron resultados',
@@ -50,6 +68,7 @@ const choicesMunicipios = new Choices(selectMunicipios, {
 const choicesClientes = new Choices(selectClientes, {
     placeholder: true,
     searchEnabled: true, // Habilitar búsqueda
+    removeItemButton: true, // Si tienes opciones seleccionables múltiples.
     placeholderValue: 'Seleccione un cliente',
     searchResultLimit: 50, // Limitar la cantidad de resultados
     // searchChoices: false,
@@ -75,7 +94,7 @@ d.addEventListener('DOMContentLoaded', () => {
             }
         },
     });
-    function renderMunicipios() {
+    function renderMunicipios(id_departamento, callback) {
 
         fetch(api_municipios, {
             method: "POST",
@@ -83,7 +102,8 @@ d.addEventListener('DOMContentLoaded', () => {
                         "Content-Type": "application/json",
                         "X-CSRF-TOKEN": d.querySelector('meta[name="csrf_token"]').content,
                         "X-Requested-With": "fetch"
-                    }
+            },
+            body: JSON.stringify({ id_departamento: id_departamento })
         }) // Cambia la URL por la de tu API
         .then(response => response.json())
             .then(data => {
@@ -97,7 +117,10 @@ d.addEventListener('DOMContentLoaded', () => {
             choicesMunicipios.clearChoices();
 
             // Agrega las opciones obtenidas desde la API
-            choicesMunicipios.setChoices(opciones, 'value', 'label', true);
+                choicesMunicipios.setChoices(opciones, 'value', 'label', true);
+                if (callback) {
+                    callback();
+                }
 
         })
             .catch(error => {
@@ -146,7 +169,45 @@ d.addEventListener('DOMContentLoaded', () => {
             true
         );
     });
-}
+    }
+
+    function renderDepartamentos() {
+
+        fetch(api_departamentos, {
+            method: "POST",
+            headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": d.querySelector('meta[name="csrf_token"]').content,
+                        "X-Requested-With": "fetch"
+            }
+            // body: JSON.stringify({ idLista: idLista })
+        }) // Cambia la URL por la de tu API
+        .then(response => response.json())
+            .then(data => {
+            // Transforma los datos al formato esperado
+            const opciones = data.map(item => ({
+                value: item.id, // Clave "value" esperada por Choices.js
+                label: item.name, // Clave "label" esperada por Choices.js
+            }));
+
+            // Limpia las opciones actuales
+            choicesDepartamentos.clearChoices();
+
+            // Agrega las opciones obtenidas desde la API
+            choicesDepartamentos.setChoices(opciones, 'value', 'label', true);
+
+        })
+            .catch(error => {
+            // Muestra un mensaje de error
+            choicesDepartamentos.setChoices(
+                [{ value: '', label: 'Error al cargar opciones', disabled: true }],
+                'value',
+                'label',
+                true
+            );
+        });
+
+    }
 
     selectListas.addEventListener('search', function (event) {
         const searchTerm = event.detail.value; // Valor ingresado por el usuario
@@ -261,8 +322,10 @@ d.addEventListener('DOMContentLoaded', () => {
                     comercial: item.comercial,
                     telefono: item.telefono,
                     direccion: item.direccion,
-                    sector1: item.sector1,
-                    sector2: item.sector2,
+                    tipo_cliente: item.tipo_cliente,
+                    code: item.code,
+                    departamento: item.departamento,
+                    municipio: item.municipio,
                  }
             }))
 
@@ -287,8 +350,14 @@ d.addEventListener('DOMContentLoaded', () => {
     }
 
     renderListas();
+    renderDepartamentos();
     renderMunicipios();
     renderClientes(d.getElementById('vendedor').value,d.getElementById('rol').value);
+
+    selectDepartamento.addEventListener('change', () => {
+        choicesMunicipios.clearStore();
+        renderMunicipios(selectDepartamento.value);
+    });
 
     // Escuchar el evento de búsqueda
     selectProductos.addEventListener('search', function (event) {
@@ -427,21 +496,25 @@ d.addEventListener('DOMContentLoaded', () => {
     });
 
     selectClientes.addEventListener('change', function (event) {
-        let codigo = choicesClientes.getValue().value;
+        let codigo =choicesClientes.getValue().customProperties.code;
         let telefono = choicesClientes.getValue().customProperties.telefono;
         let nombre = choicesClientes.getValue().label;
         let comercial = choicesClientes.getValue().customProperties.comercial;
         let direccion = choicesClientes.getValue().customProperties.direccion;
-        let sector1 = choicesClientes.getValue().customProperties.sector1;
-        let sector2 = choicesClientes.getValue().customProperties.sector2;
+        let tipo = choicesClientes.getValue().customProperties.tipo_cliente;
+        let departamento = choicesClientes.getValue().customProperties.departamento;
+        let municipio = choicesClientes.getValue().customProperties.municipio;
 
         d.getElementById('codigo').value = codigo;
         d.getElementById('telefono').value = telefono;
         d.getElementById('nombreComercial').value = comercial;
         d.getElementById('dueno').value = nombre;
         d.getElementById('direccion').value = direccion;
-        d.getElementById('sector1').value = sector1;
-        d.getElementById('sector2').value = sector2;
+        d.getElementById('tipo').value = tipo;
+        choicesDepartamentos.setChoiceByValue(departamento);
+        renderMunicipios(departamento, () => {
+            choicesMunicipios.setChoiceByValue(municipio);
+        });
     })
 
     d.addEventListener('click', (e) => {
@@ -518,9 +591,12 @@ function addProduct(...args) {
     } else {
         //Validar si se ingreso una cantidad
         if (cantidad > 0) {
+            let IVA_value = 0.15;
             let total = (cantidad * precio).toFixed(2);
-            let IVA = (total * 0.15).toFixed(2);
-            let descuentoVal = descuento === "si" ? descuentoValue : 0;
+            let descuentoVal = descuento === "si"
+                ? (descuentoValue / 100) * total
+                : 0;
+             let IVA = (total - descuentoVal) * IVA_value;
 
             span.classList.add("badge", "badge-circle", "badge-danger", "ms-2", "spanDelete");
             span.style.cursor = 'pointer'
@@ -535,8 +611,8 @@ function addProduct(...args) {
                             <td><input type="text" class="form-control form-control-sm" disabled placeholder="Descripción" value="${Descripción}"></td>
                             <td><input type="text" class="form-control form-control-sm" disabled placeholder="UM" value="${um}"></td>
                             <td><input type="number" class="form-control form-control-sm" disabled placeholder="Precio Unitario" step="0.01" value="${precio}"></td>
-                            <td><input type="number" class="form-control form-control-sm iva" disabled placeholder="IVA" step="0.01" value="${IVA}"></td>
-                            <td><input type="number" class="form-control form-control-sm descuento" disabled placeholder="Descuento" step="0.01" value="${descuentoVal}"></td>
+                            <td><input type="number" class="form-control form-control-sm iva" disabled placeholder="IVA" step="0.01" value="${IVA.toFixed(2)}"></td>
+                            <td><input type="number" class="form-control form-control-sm descuento" disabled placeholder="Descuento" step="0.01" value="${descuentoVal.toFixed(2)}"></td>
                             <td><input type="number" class="form-control form-control-sm total" disabled placeholder="Total" step="0.01" value="${total}"></td>
                             <td>${span.outerHTML}</td>
                         </tr>`;
@@ -578,7 +654,7 @@ function calculaTotal() {
     d.getElementById("subtotal").value = total;
     d.getElementById("iva").value = iva;
     d.getElementById("descuento").value = descuento;
-    d.getElementById("Total").value = total + iva - descuento;
+    d.getElementById("Total").value = total - descuento + iva;
 }
 
 function guardarOrdenCompra() {
@@ -621,6 +697,7 @@ function guardarOrdenCompra() {
         //llenar form_data
         form_data[element.id] = element.value;
         form_data.tipoVenta = tipoVenta.length == 0 ? null : tipoVenta[0].value;
+        form_data.ddlDepartamentos = choicesDepartamentos.getValue().value;
         form_data.ddlMunicipios = choicesMunicipios.getValue().value;
         form_data.ddlClientes = choicesClientes.getValue().value;
         form_data.vendedor = d.getElementById('vendedor').value;

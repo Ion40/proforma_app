@@ -3,6 +3,15 @@ const btnAddUser = d.getElementById('btnNuevoUsuario'),
     btnGuardar = d.getElementById('btnGuardarUsuario'),
     $modalInstance = new bootstrap.Modal(d.getElementById('modalUsuario'));
 
+    function inicializar_tabla() {
+        $('#dataTable').DataTable({
+            language: language_datatable
+        });
+    }
+d.addEventListener('DOMContentLoaded', () => {
+    inicializar_tabla();
+})
+
 btnAddUser.addEventListener('click', () => {
     iterateInputs(true);
     //mostrar modal
@@ -69,4 +78,57 @@ btnGuardar.addEventListener('click', () => {
         })
         .catch(error => console.error(`error: ${error}`));
     // $modalInstance.hide();
+});
+
+function bajaUser(param) {
+    //PREGUNTAR SI ESTA SEGURO DE DAR DE BAJA CON SWEET ALERT
+    Swal.fire({
+        title: '¿Estas seguro de dar de baja este usuario?',
+        text: "No podras revertir esta accion!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#212529',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Si, dar de baja!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            fetch(api_baja_user, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': d.querySelector('meta[name="csrf_token"]').content,
+            'X-Requested-With': 'fetch'
+        },
+        body: JSON.stringify({ id: param })
+    })
+        .then(response => {
+            return response.json();
+        })
+        .then(data => {
+            if (data.status === true) {
+                Swal.fire({
+                    icon: 'success',
+                    allowOutsideClick: false,
+                    text: data.message
+                }).then(() => {
+                    location.reload();
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    allowOutsideClick: false,
+                    text: `${data.message}.`,
+                });
+             }
+        })
+        .catch(error => console.error(`error: ${error}`));
+        }
+    })
+ }
+
+ d.querySelectorAll(".bajaUser").forEach(btn => {
+    btn.addEventListener('click', () => {
+        bajaUser(btn.dataset.id);
+        console.log(btn.dataset.id);
+    });
 });

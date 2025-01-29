@@ -192,17 +192,17 @@
                 <p id="fecha"><span>Fecha:</span> {{ date('d-m-Y', strtotime($ordenes[0]->fecha_orden)) }}</p>
                 <p><span>Código cliente:</span> {{ $ordenes[0]->codigo }}</p>
                 <p><span>Vendedor:</span> {{ $ordenes[0]->vendedor_nombre }}</p>
+                <p><span>Departamento:</span> {{ $ordenes[0]->departamento }}</p>
                 <p><span>Tipo/Venta:</span> {{ $ordenes[0]->tipo_venta }}</p>
-                <p><span>Sector 1:</span> {{ $ordenes[0]->sector1 }}</p>
             </div>
 
             <!-- Customer Info -->
             <div class="section">
-                <p id="orden"><span>Orden n°:</span> {{ $ordenes[0]->id_orden }}</p>
+                <p id="orden"><span>Orden n°:</span> {{ 'OC_' . $ordenes[0]->id_vendedor . '_' . $ordenes[0]->id_orden }}</p>
                 <p><span>Nombre Comercial:</span> {{ $ordenes[0]->nombre_comercial }}</p>
                 <p><span>Dueño:</span> {{ $ordenes[0]->dueno }}</p>
                 <p><span>Municipio:</span> {{ $ordenes[0]->municipio_nombre }}</p>
-                <p><span>Sector 2:</span> {{ $ordenes[0]->sector2 }}</p>
+                <p><span>Datos adicionales:</span> {{ $ordenes[0]->datos_adicionales }}</p>
             </div>
         </div>
 
