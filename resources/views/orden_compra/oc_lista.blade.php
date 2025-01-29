@@ -68,4 +68,5 @@
             }, 5000);
         }
     </script>
+<script type="module" src="{{asset("/js/custom/orden_compra_lista.js")}}"></script>
 </x-app-layout>

@@ -28,6 +28,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix("Usuarios")->controller(UsuariosController::class)->group(function () {
         Route::get("/", "index")->name("usuarios.index");
         Route::post("/store", "store")->name("usuarios.store");
+        Route::post("/bajaUser", "bajaUser")->name("usuarios.bajaUser");
     });
 
     Route::prefix("Vendedores")->controller(VendedoresController::class)->group(function () {

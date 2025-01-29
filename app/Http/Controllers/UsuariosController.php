@@ -55,7 +55,16 @@ class UsuariosController extends Controller
                 'email' => $data['email'],
                 'password' => Hash::make($data['password']),
                 'id_rol' => $data['roles'],
-            ]);
+            ])->id;
+
+            //SI EL ROL ES VENDEDOR GUARDAR UN NUEVO VENDEDOR EN LA TABLA VENDEDORES CON EL ID DEL USUARIO CREADO
+            if ($data['roles'] == 2) {
+                $vendedor = DB::table('vendedores')->insert([
+                    'id_user' => $user,
+                    'vendedor' => $data['name'],
+                    'estatus' => 'ACTIVO',
+                ]);
+            }
             DB::commit();
 
             return response()->json([
@@ -69,6 +78,28 @@ class UsuariosController extends Controller
                 'status' => false,
                 'error' => $e->getMessage(),
                 "message" => "Error al crear el usuario"
+            ], 500)->setStatusCode(500);
+        }
+    }
+
+    public function bajaUser(Request $request)
+    {
+        try {
+            DB::beginTransaction();
+            $user = User::find($request->id);
+            $user->estatus = 'INACTIVO';
+            $user->save();
+            DB::commit();
+            return response()->json([
+                'status' => true,
+                'message' => 'Usuario dado de baja correctamente',
+            ], 200)->setStatusCode(200);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'status' => false,
+                'error' => $e->getMessage(),
+                "message" => "Error al dar de baja el usuario"
             ], 500)->setStatusCode(500);
         }
     }

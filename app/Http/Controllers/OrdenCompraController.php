@@ -41,9 +41,11 @@ class OrdenCompraController extends Controller
     {
         DB::enableQueryLog();
         $ordenes = OrdenCompra::join('vendedores', 'ordenescompra.id_vendedor', '=', 'vendedores.id')
-        ->join('estados_oc', 'estados_oc.id_estado', '=', 'ordenescompra.id_estado',)
-        ->where('vendedores.id_user', auth()->user()->id)
-        ->select('ordenescompra.*', 'vendedores.vendedor as vendedor_nombre','estados_oc.badge_estado as estado')
+        ->join('estados_oc', 'estados_oc.id_estado', '=', 'ordenescompra.id_estado',);
+        if (auth()->user()->id_rol != 1) {
+            $ordenes = $ordenes->where('vendedores.id_user', auth()->user()->id);
+        }
+        $ordenes = $ordenes->select('ordenescompra.*', 'vendedores.vendedor as vendedor_nombre','estados_oc.badge_estado as estado')
         ->get();
 
         //dd(DB::getQueryLog());
