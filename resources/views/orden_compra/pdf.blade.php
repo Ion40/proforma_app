@@ -191,7 +191,11 @@
             <div class="section">
                 <p id="fecha"><span>Fecha:</span> {{ date('d-m-Y', strtotime($ordenes[0]->fecha_orden)) }}</p>
                 <p><span>Código cliente:</span> {{ $ordenes[0]->codigo }}</p>
-                <p><span>Vendedor:</span> {{ $ordenes[0]->vendedor_nombre }}</p>
+                @if ($ordenes[0]->id_vendedor == 0)
+                    <p><span>Vendedor:</span> {{ $ordenes[0]->user_venta}}</p>
+                @else
+                    <p><span>Vendedor:</span> {{ $ordenes[0]->vendedor_nombre }}</p>
+                @endif
                 <p><span>Departamento:</span> {{ $ordenes[0]->departamento }}</p>
                 <p><span>Tipo/Venta:</span> {{ $ordenes[0]->tipo_venta }}</p>
             </div>

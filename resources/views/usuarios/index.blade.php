@@ -40,7 +40,7 @@
                                                             opciones
                                                         </button>
                                                             <ul class="dropdown-menu" aria-labelledby="drop{{$user->id}}">
-                                                                {{-- <li><a data-id="drop{{$user->id}}" class="dropdown-item modificarCli" href="javascript:void(0);">Modificar</a></li> --}}
+                                                                <li><a data-id="{{$user->id}}" class="dropdown-item modificarCli" href="javascript:void(0);">Modificar</a></li>
                                                                 <li><a class="dropdown-item text-danger bajaUser" data-id="{{$user->id}}" href="javascript:void(0);">Dar de baja</a>
                                                                 </li>
                                                             </ul>
@@ -80,6 +80,7 @@
                             <div class="form-group">
                                 <label for="name">Nombre</label>
                                 <input type="text" class="form-control" id="name" name="name" required>
+                                <input type="hidden" class="form-control" id="id" name="id">
                                 <span></span>
                             </div>
                         </div>
@@ -128,7 +129,7 @@
 <script>
     const api_store_user = "{{ route('usuarios.store') }}";
     const api_baja_user = "{{ route('usuarios.bajaUser') }}";
-    // const api_listas = "{{ route('obtenerListas') }}";
+    const url_get_user = "{{ route('usuarios.obtenerUserById', ':id') }}";
     // const api_municipios = "{{ route('obtenerMunicipios') }}";
     // const api_guardar = "{{ route('guardarOrdenCompra') }}";
 </script>

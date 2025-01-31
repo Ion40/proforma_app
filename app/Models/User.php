@@ -12,6 +12,16 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+    protected static function boot() {
+        parent::boot();
+
+        static::retrieved(function ($user) {
+           if ($user->estatus !== 'ACTIVO') {
+            abort(403, 'Tu cuenta esta inactiva.');
+           }
+        });
+    }
+
     /**
      * The attributes that are mass assignable.
      *

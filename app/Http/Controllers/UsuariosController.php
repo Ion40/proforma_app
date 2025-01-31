@@ -25,21 +25,35 @@ class UsuariosController extends Controller
     {
         try {
             $data = request()->all();
-             //VALIDAR CAMPOS CON VALIDATOR
-            $validator = Validator::make($data, [
-                'name' => 'required',
-                'email' => 'required',
-                'password' => 'required',
-                'password_confirmation' => 'required|same:password',
-                'roles' => 'required',
-            ], [
-                'name.required' => 'El nombre es obligatorio',
-                'email.required' => 'El email es obligatorio',
-                'password.required' => 'El password es obligatorio',
-                'password_confirmation.required' => 'El password es obligatorio',
-                'password_confirmation.same' => 'Los passwords no coinciden',
-                'roles.required' => 'El rol es obligatorio',
-            ]);
+            if ($data["option"] == "create") {
+                //VALIDAR CAMPOS CON VALIDATOR
+                $validator = Validator::make($data, [
+                    'name' => 'required',
+                    'email' => 'required',
+                    'password' => 'required',
+                    'password_confirmation' => 'required|same:password',
+                    'roles' => 'required',
+                ], [
+                    'name.required' => 'El nombre es obligatorio',
+                    'email.required' => 'El email es obligatorio',
+                    'password.required' => 'El password es obligatorio',
+                    'password_confirmation.required' => 'El password es obligatorio',
+                    'password_confirmation.same' => 'Los passwords no coinciden',
+                    'roles.required' => 'El rol es obligatorio',
+                ]);
+            } else  {
+                //VALIDAR CAMPOS CON VALIDATOR
+                $validator = Validator::make($data, [
+                    'name' => 'required',
+                    'email' => 'required',
+                    'roles' => 'required',
+                ], [
+                    'name.required' => 'El nombre es obligatorio',
+                    'email.required' => 'El email es obligatorio',
+                    'roles.required' => 'El rol es obligatorio',
+                ]);
+            }
+
 
             if ($validator->fails()) {
                 return response()->json([
@@ -50,26 +64,45 @@ class UsuariosController extends Controller
             }
 
             DB::beginTransaction();
-            $user = User::create([
-                'name' => $data['name'],
-                'email' => $data['email'],
-                'password' => Hash::make($data['password']),
-                'id_rol' => $data['roles'],
-            ])->id;
+            $mensaje = "";
 
-            //SI EL ROL ES VENDEDOR GUARDAR UN NUEVO VENDEDOR EN LA TABLA VENDEDORES CON EL ID DEL USUARIO CREADO
-            if ($data['roles'] == 2) {
-                $vendedor = DB::table('vendedores')->insert([
-                    'id_user' => $user,
-                    'vendedor' => $data['name'],
-                    'estatus' => 'ACTIVO',
+             if ($data["option"] == "create") {
+                $user = User::create([
+                    'name' => $data['name'],
+                    'email' => $data['email'],
+                    'password' => Hash::make($data['password']),
+                    'id_rol' => $data['roles'],
+                ])->id;
+
+                //SI EL ROL ES VENDEDOR GUARDAR UN NUEVO VENDEDOR EN LA TABLA VENDEDORES CON EL ID DEL USUARIO CREADO
+                if ($data['roles'] == 2) {
+                    $vendedor = DB::table('vendedores')->insert([
+                        'id_user' => $user,
+                        'vendedor' => $data['name'],
+                        'estatus' => 'ACTIVO',
+                    ]);
+                }
+                $mensaje = "'Usuario creado correctamente'";
+             } else {
+                $user = User::find($data["id"]);
+                $user->update([
+                    'name' => $data['name'],
+                    'email' => $data['email'],
+                    'id_rol' => $data['roles'],
                 ]);
-            }
+                //SI EL ROL ES VENDEDOR GUARDAR UN NUEVO VENDEDOR EN LA TABLA VENDEDORES CON EL ID DEL USUARIO CREADO
+                if ($data['roles'] == 2) {
+                    $vendedor = DB::table('vendedores')->where('id_user', $data["id"])->update([
+                        'vendedor' => $data['name'],
+                    ]);
+                }
+                $mensaje = "'Usuario modificado correctamente'";
+             }
             DB::commit();
 
             return response()->json([
                 'status' => true,
-                'message' => 'Usuario creado correctamente',
+                'message' => $mensaje,
             ], 200)->setStatusCode(200);
 
         } catch (Exception $e) {
@@ -89,6 +122,11 @@ class UsuariosController extends Controller
             $user = User::find($request->id);
             $user->estatus = 'INACTIVO';
             $user->save();
+
+            $vendedor = DB::table('vendedores')->where('id_user', $request->id)->update([
+                'estatus' => 'INACTIVO',
+            ]);
+
             DB::commit();
             return response()->json([
                 'status' => true,
@@ -102,5 +140,11 @@ class UsuariosController extends Controller
                 "message" => "Error al dar de baja el usuario"
             ], 500)->setStatusCode(500);
         }
+    }
+
+    public function obtenerUserById($id)
+    {
+        $result = User::find($id);
+        return response()->json($result);
     }
 }

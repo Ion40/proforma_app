@@ -58,8 +58,8 @@ class APIController extends Controller
             $datos = $request->input('q');
             $idLista = $request->input('idLista');
 
-            $productos = DB::table('ordenescomprasdb.productos as p')
-                ->join('ordenescomprasdb.precios as pr', 'pr.codigo_item', '=', 'p.cod_item')
+            $productos = DB::table('productos as p')
+                ->join('precios as pr', 'pr.codigo_item', '=', 'p.cod_item')
                 ->select(
                     'p.cod_item',
                     'p.descripcion',
@@ -108,7 +108,7 @@ class APIController extends Controller
             $datos = $request->input('q');
             //$idCliente = $request->input('id_cliente');
 
-            $departamentos = DB::table('ordenescomprasdb.departamentos as d')
+            $departamentos = DB::table('departamentos as d')
                 ->select(
                     'd.id',
                     'd.nombre',
@@ -143,7 +143,7 @@ class APIController extends Controller
 
             $datos = $request->input('q');
             $idDepto = $request->input('id_departamento');
-            $municipios = DB::table('ordenescomprasdb.municipios as p')
+            $municipios = DB::table('municipios as p')
                 ->select(
                     'p.id',
                     'p.municipio',
@@ -184,7 +184,7 @@ class APIController extends Controller
             $limit = 50; // Cantidad de registros por página
             $offset = ($page - 1) * $limit; // Offset
 
-            $municipios = DB::table('ordenescomprasdb.clientes as c')
+            $municipios = DB::table('clientes as c')
                 ->where('c.estatus', '=', 'ACTIVO')
                 ->select(
                     'c.nombre_comercial',
@@ -243,7 +243,7 @@ class APIController extends Controller
             $limit = 50; // Cantidad de registros por página
             $offset = ($page - 1) * $limit; // Offset
 
-            $vendedores = DB::table('ordenescomprasdb.vendedores as v')
+            $vendedores = DB::table('vendedores as v')
                 ->where('v.estatus', '=', 'ACTIVO')
                 ->select(
                     'v.id',
@@ -276,6 +276,9 @@ class APIController extends Controller
     public function guardarOrdenCompra(Request $request): JsonResponse{
         try {
             $codigo = $request->input('codigo');
+            $id_vendedor = '';
+            $id_user_vendedor = '';
+
             $tipoVenta = $request->input('tipoVenta');
             $date = $request->input('date');
             $ddlDepartamentos = $request->input('ddlDepartamentos');
@@ -287,6 +290,7 @@ class APIController extends Controller
             // $sector2 = $request->input('sector2');
             $telefono = $request->input('telefono');
             $vendedor = $request->input('vendedor');
+            $rol = $request->input('rol');
             $direccion = $request->input('direccion');
             $ddlClientes = $request->input('ddlClientes');
             $productos = json_decode($request->input('productos'), true);
@@ -336,11 +340,15 @@ class APIController extends Controller
 
             }
 
+            $id_vendedor = $rol == 2 ? $vendedor : 0;
+
+            $id_user_vendedor = $rol != 2 ? $vendedor : 0;
             DB::beginTransaction();
 
             $id = OrdenCompra::create([
                 "fecha_orden" => $date,
-                "id_vendedor" => $vendedor, //id usuario logueado;
+                "id_vendedor" => $id_vendedor, //id usuario logueado;
+                "id_user_venta" => $id_user_vendedor,
                 "id_cliente" => $ddlClientes,
                 "id_estado" => 1,
                 "tipo_venta" => $tipoVenta,
@@ -351,14 +359,14 @@ class APIController extends Controller
                 "id_departamento" => $ddlDepartamentos,
                 "id_municipio" => $ddlMunicipios,
                 "direccion" => $direccion,
-                "datos_adicionales" => $datos_adicionales,
+                "datos_adicionales" => $datos_adicionales == null ? '' : $datos_adicionales,
                 "sector1" => '',
                 "sector2" => '',
                 "total" => 0
             ])->id;
 
             foreach ($productos as $key => $value) {
-                DB::table('ordenescomprasdb.detalleordencompra')->insert([
+                DB::table('detalleordencompra')->insert([
                     'id_orden_compra' => $id,
                     'cod_item' => $value['codigo'],
                     'descripcion' => $value["descripcion"],
