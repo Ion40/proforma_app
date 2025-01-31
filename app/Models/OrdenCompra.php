@@ -14,6 +14,7 @@ class OrdenCompra extends Model
         "id_orden",
         "fecha_orden",
         "id_vendedor",
+        "id_user_venta",
         "id_cliente",
         "id_estado",
         "tipo_venta",

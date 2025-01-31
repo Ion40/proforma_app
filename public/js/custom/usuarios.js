@@ -16,6 +16,7 @@ btnAddUser.addEventListener('click', () => {
     iterateInputs(true);
     //mostrar modal
     d.getElementById('exampleModalLabel').innerText = 'Nuevo Usuario';
+    d.getElementById('btnGuardarUsuario').dataset.operation = 'create';
     $modalInstance.show();
 });
 
@@ -35,6 +36,7 @@ function iterateInputs(args) {
 
 btnGuardar.addEventListener('click', () => {
     let data = iterateInputs();
+    data.option = d.getElementById('btnGuardarUsuario').dataset.operation;
     fetch(api_store_user, {
         method: 'POST',
         headers: {
@@ -78,6 +80,40 @@ btnGuardar.addEventListener('click', () => {
         })
         .catch(error => console.error(`error: ${error}`));
     // $modalInstance.hide();
+});
+
+function editUser(id) {
+    let url = url_get_user.replace(':id', id);
+        d.getElementById('exampleModalLabel').innerText = 'Modificar Usuario';
+    fetch(url, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': d.querySelector('meta[name="csrf_token"]').content,
+            'X-Requested-With': 'fetch'
+        }
+    })
+        .then(response => {
+            return response.json();
+        })
+        .then(data => {
+            d.getElementById("name").value = data.name;
+            d.getElementById("id").value = data.id;
+            d.getElementById("email").value = data.email;
+            d.getElementById("roles").value = data.id_rol;
+            d.getElementById("password").setAttribute('readonly', true);
+            d.getElementById("password_confirmation").setAttribute('readonly', true);
+            $modalInstance.show();
+        })
+        .catch(error => console.error(`error: ${error}`));
+}
+
+d.querySelectorAll('.modificarCli').forEach(btn => {
+    btn.addEventListener('click', () => {
+        let id = btn.dataset.id;
+        d.getElementById('btnGuardarUsuario').dataset.operation = 'update';
+        editUser(id);
+    });
 });
 
 function bajaUser(param) {

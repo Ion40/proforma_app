@@ -14,7 +14,7 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth',])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
         Route::get("/", "index")->name("usuarios.index");
         Route::post("/store", "store")->name("usuarios.store");
         Route::post("/bajaUser", "bajaUser")->name("usuarios.bajaUser");
+        Route::get("/obtenerUserById/{id}", "obtenerUserById")->name("usuarios.obtenerUserById");
     });
 
     Route::prefix("Vendedores")->controller(VendedoresController::class)->group(function () {

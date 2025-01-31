@@ -701,6 +701,7 @@ function guardarOrdenCompra() {
         form_data.ddlMunicipios = choicesMunicipios.getValue().value;
         form_data.ddlClientes = choicesClientes.getValue().value;
         form_data.vendedor = d.getElementById('vendedor').value;
+        form_data.rol = d.getElementById('rol').value;
     });
 
     // recorrer tabla y almacenar los datos en array

@@ -14,6 +14,7 @@
                                 <thead>
                                     <tr>
                                         <th>N° Orden</th>
+                                        <th>Vendedor</th>
                                         <th>Nombre Comercial</th>
                                         <th>Cliente</th>
                                         <th>Tipo venta</th>
@@ -25,6 +26,11 @@
                                     @foreach ($ordenes as $orden)
                                         <tr>
                                             <td>{{ 'OC_' . $orden->id_vendedor . '_' . $orden->id_orden }}</td>
+                                            @if ($orden->id_vendedor == 0)
+                                                <td>{{ $orden->user_venta }}</td>
+                                            @else
+                                                <td>{{ $orden->vendedor_nombre }}</td>
+                                            @endif
                                             <td>{{ $orden->nombre_comercial }}</td>
                                             <td>{{ $orden->dueno }}</td>
                                             <td>{{ $orden->tipo_venta }}</td>

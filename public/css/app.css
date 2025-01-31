@@ -36,3 +36,7 @@
     background-color: #dc3545; /* Rojo */
     color: white;
 }
+
+.settings-toggle {
+    display: none;
+}

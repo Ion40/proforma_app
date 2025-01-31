@@ -49,9 +49,16 @@
                     </div>
                     <div class="col-md-5">
                         <label for="mes" class="form-label">Vendedor</label>
-                        <input type="hidden" id="vendedor" value="{{ $vendedores[0]->id }}">
+                        @if (Auth::user()->id_rol != 2)
+                            <input type="hidden" id="vendedor" value="{{ Auth::user()->id }}">
+                            <input type="text" class="form-control form-control-sm" placeholder="Vendedor" value="{{ Auth::user()->name }}"
+                                readonly>
+                        @else
+                            <input type="hidden" id="vendedor" value="{{ $vendedores[0]->id }}">
+                            <input type="text" class="form-control form-control-sm" placeholder="Vendedor" value="{{ $vendedores[0]->vendedor }}"
+                                readonly>
+                        @endif
                         <input type="hidden" id="rol" value="{{ Auth::user()->id_rol }}">
-                        <input type="text" class="form-control form-control-sm" placeholder="Vendedor" value="{{ $vendedores[0]->vendedor }}" readonly>
                         <span></span>
                     </div>
                     <div class="col-md-4">
