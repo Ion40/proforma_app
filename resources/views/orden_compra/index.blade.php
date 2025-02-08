@@ -43,11 +43,17 @@
                 <!-- Encabezado -->
                 <div class="row mt-4">
                     <div class="col-md-3">
+                        <label for="ddlListaPrecios" class="form-label">Lista de Precios</label>
+                        <select name="" class="form-control choices-productos" id="ddlListaPrecios" style="width: 100%;">
+                            <option value="" disabled selected>Seleccionar</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
                         <label for="dia" class="form-label flatpickr-human">Fecha Pedido</label>
                        <input type="text" class="form-control flatpickr-minimum flatpickr-input form-control-sm" id="date" placeholder="Select date.." readonly="readonly">
                        <span></span>
                     </div>
-                    <div class="col-md-5">
+                    <div class="col-md-3">
                         <label for="mes" class="form-label">Vendedor</label>
                         @if (Auth::user()->id_rol != 2)
                             <input type="hidden" id="vendedor" value="{{ Auth::user()->id }}">
@@ -61,7 +67,7 @@
                         <input type="hidden" id="rol" value="{{ Auth::user()->id_rol }}">
                         <span></span>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label id="tipoVenta" class="form-label">Tipo/Venta</label>
                         <span></span>
                         <br>
@@ -115,8 +121,14 @@
                         <span></span>
                     </div>
                     <div class="col-md-4">
-                        <label for="tipo" class="form-label">Tipo Cliente</label>
-                        <input type="text" id="tipo" class="form-control form-control-sm" placeholder="Dueño">
+                        <label for="tipo" class="form-label">Tipo de Envio</label>
+                        <select name="" class="form-select form-control-select-sm" id="id_tipo_envio">
+                            <option value="" disabled selected>Seleccionar</option>
+                            @foreach ($metodoEnvio as $tipos)
+                                <option value="{{ $tipos->id }}">{{ $tipos->metodo_envio }}</option>
+                            @endforeach
+                        </select>
+                        {{-- <input type="text" id="tipo" class="form-control form-control-sm" placeholder="Dueño"> --}}
                         <span></span>
                     </div>
                 </div>
@@ -154,32 +166,30 @@
     <div id="divProductos" class="card mt-4">
         <div class="card-body">
             <div class="row mt-2">
-                <div class="col-md-4">
-                    <label for="ddlListaPrecios" class="form-label">Lista de Precios</label>
-                    <select name="" class="form-control choices-productos" id="ddlListaPrecios" style="width: 100%;">
-                        <option value="" disabled selected>Seleccionar</option>
-                    </select>
-                </div>
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label for="ddlproductos" class="form-label">Productos</label>
                     <select name="" class="form-control choices-productos" id="ddlproductos" style="width: 100%;">
                         <option value="" disabled selected>Seleccionar</option>
                     </select>
                     <input type="hidden" id="prodPrecio" value="">
                 </div>
-                <div class="col-md-4 col-sm-12 col-xs-12">
+                <div class="col-md-2 col-sm-12 col-xs-12">
+                    <label for="cantidad" class="form-label">Precio Unitario</label>
+                    <div class="input-group">
+                        <input type="number" disabled min="1" class="form-control" id="precioTxt" placeholder="precio">
+                    </div>
+                    {{-- <button id="btnInertRow" class="btn btn-dark">Insertar Fila Vacía</button> --}}
+                </div>
+                <div class="col-md-2 col-sm-12 col-xs-12">
                     <label for="cantidad" class="form-label">Cantidad</label>
                     <div class="input-group">
                         <input type="number" min="1" class="form-control" id="cantidad" placeholder="cantidad">
-                        <button id="btnInertProd" class="btn btn-dark" type="button"><i class="align-middle me-1"
-                                data-feather="shopping-cart"></i>
-                            Insertar</button>
                     </div>
                     {{-- <button id="btnInertRow" class="btn btn-dark">Insertar Fila Vacía</button> --}}
                 </div>
             </div>
             <div class="row mt-1">
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label class="form-label">Aplica Descuento?</label>
                     <br>
                     <!-- radio buttons -->
@@ -192,9 +202,14 @@
                         <label class="form-check-label" for="sinDescuento">No</label>
                     </div>
                 </div>
-                <div class="col-md-3 col-sm-12 col-xs-12">
+                <div class="col-md-3">
                     <label for="descuento" class="form-label">% Descuento</label>
                     <input type="number" min="0" id="descuentoValue" class="form-control form-control-sm" placeholder="Número">
+                </div>
+                <div class="col-md-3 mt-4">
+                    <button id="btnInertProd" class="btn btn-dark" type="button"><i class="align-middle me-1"
+                            data-feather="shopping-cart"></i>
+                        Insertar</button>
                 </div>
             </div>
 
@@ -208,7 +223,7 @@
                             <th>Descripción</th>
                             <th>UM</th>
                             <th>PU</th>
-                            <th>IVA (15%)</th>
+                            <th style="display: none">IVA (15%)</th>
                             <th>Descuento</th>
                             <th>Total</th>
                         </tr>

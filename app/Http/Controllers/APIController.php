@@ -286,6 +286,7 @@ class APIController extends Controller
             $dueno = $request->input('dueno');
             $nombreComercial = $request->input('nombreComercial');
             $datos_adicionales = $request->input('datos_adicionales');
+            $id_tipo_envio = $request->input('id_tipo_envio');
             // $sector1 = $request->input('sector1');
             // $sector2 = $request->input('sector2');
             $telefono = $request->input('telefono');
@@ -308,7 +309,8 @@ class APIController extends Controller
                 'vendedor' => 'required',
                 'productos' => 'required',
                 'tipoVenta' => 'required',
-                'ddlClientes' => 'required'
+                'ddlClientes' => 'required',
+                'id_tipo_envio' => 'required'
             ],[
                 'codigo.required' => 'El código es obligatorio',
                 'date.required' => 'La fecha es obligatoria',
@@ -321,7 +323,8 @@ class APIController extends Controller
                 'vendedor.required' => 'El vendedor es obligatorio',
                 'productos.required' => 'Los productos son obligatorios',
                 'tipoVenta.required' => 'El tipo de venta es obligatorio',
-                'ddlClientes.required' => 'El cliente es obligatorio'
+                'ddlClientes.required' => 'El cliente es obligatorio',
+                'id_tipo_envio.required' => 'El tipo de envio es obligatorio'
             ]);
 
             if ($validator->fails()) {
@@ -358,6 +361,7 @@ class APIController extends Controller
                 "dueno" => $dueno,
                 "id_departamento" => $ddlDepartamentos,
                 "id_municipio" => $ddlMunicipios,
+                "id_tipo_envio" => $id_tipo_envio,
                 "direccion" => $direccion,
                 "datos_adicionales" => $datos_adicionales == null ? '' : $datos_adicionales,
                 "sector1" => '',

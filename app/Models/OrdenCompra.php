@@ -28,7 +28,8 @@ class OrdenCompra extends Model
         "sector1",
         "sector2",
         "total_orden",
-        "datos_adicionales"
+        "datos_adicionales",
+        "id_tipo_envio"
     ];
 
 }

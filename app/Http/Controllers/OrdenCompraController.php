@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Vendedores;
 use App\Models\OrdenCompra;
+use App\Models\MetodoEnvio;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
@@ -12,6 +13,8 @@ class OrdenCompraController extends Controller
 {
     public function index()
     {
+        $metodoEnvio = MetodoEnvio::all();
+
         $vendedor =  Vendedores::join('users', 'vendedores.id_user', '=', 'users.id')
                 ->select('vendedores.*'); // Selecciona los campos necesarios
                 if (auth()->user()->id_rol != 1) {
@@ -19,7 +22,7 @@ class OrdenCompraController extends Controller
                 }
                 $vendedores = $vendedor->get();
 
-        return view('orden_compra.index', compact('vendedores'));
+        return view('orden_compra.index', compact('vendedores', 'metodoEnvio'));
     }
 
     public function generarPDF($id)

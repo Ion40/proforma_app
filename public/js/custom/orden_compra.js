@@ -5,6 +5,7 @@ const selectListas = document.querySelector("#ddlListaPrecios");
 const selectDepartamento = document.querySelector("#ddlDepartamento");
 const selectMunicipios = document.querySelector("#ddlMunicipios");
 const selectClientes = document.querySelector("#ddlClientes");
+const selectTip = document.querySelector("#id_tipo_envio");
 let debounceTimer; //retrasa la ejecución de la búsqueda hasta que el usuario deja de escribir por un breve período de tiempo (por ejemplo, 300 ms).
 
 const choicesListas = new Choices(selectListas, {
@@ -70,6 +71,22 @@ const choicesClientes = new Choices(selectClientes, {
     searchEnabled: true, // Habilitar búsqueda
     removeItemButton: true, // Si tienes opciones seleccionables múltiples.
     placeholderValue: 'Seleccione un cliente',
+    searchResultLimit: 50, // Limitar la cantidad de resultados
+    // searchChoices: false,
+    searchPlaceholderValue: 'Escribe para buscar...',
+    noResultsText: 'No se encontraron resultados',
+    itemSelectText: 'Presiona para seleccionar',
+    loadingText: 'Cargando...',
+    noChoicesText: 'No hay opciones para seleccionar',
+    // maxItemCount: 5,
+    searchFloor: 4, // Buscar después de escribir al menos 2 caracteres
+});
+
+const choicesTip = new Choices(selectTip, {
+    placeholder: true,
+    searchEnabled: true, // Habilitar búsqueda
+    removeItemButton: true, // Si tienes opciones seleccionables múltiples.
+    placeholderValue: 'Seleccione un tipo de envio',
     searchResultLimit: 50, // Limitar la cantidad de resultados
     // searchChoices: false,
     searchPlaceholderValue: 'Escribe para buscar...',
@@ -414,8 +431,9 @@ d.addEventListener('DOMContentLoaded', () => {
         const selectedItem = choices.getValue(true); // Obtiene el objeto seleccionado
         if (selectedItem) {
             // Acceder a customProperties del ítem seleccionado
-            const precio = selectedItem; // Manejo seguro con `?.`
+            let precio = choices.getValue().customProperties.precio; // Manejo seguro con `?.`
             console.log('Precio del producto seleccionado:', choices.getValue().customProperties);
+            d.getElementById('precioTxt').value = Number(precio).toFixed(2);
         } else {
             console.log('No se seleccionó ningún elemento.');
         }
@@ -611,7 +629,7 @@ function addProduct(...args) {
                             <td><input type="text" class="form-control form-control-sm" disabled placeholder="Descripción" value="${Descripción}"></td>
                             <td><input type="text" class="form-control form-control-sm" disabled placeholder="UM" value="${um}"></td>
                             <td><input type="number" class="form-control form-control-sm" disabled placeholder="Precio Unitario" step="0.01" value="${precio}"></td>
-                            <td><input type="number" class="form-control form-control-sm iva" disabled placeholder="IVA" step="0.01" value="${IVA.toFixed(2)}"></td>
+                            <td style="display: none"><input type="number" class="form-control form-control-sm iva" disabled placeholder="IVA" step="0.01" value="${IVA.toFixed(2)}"></td>
                             <td><input type="number" class="form-control form-control-sm descuento" disabled placeholder="Descuento" step="0.01" value="${descuentoVal.toFixed(2)}"></td>
                             <td><input type="number" class="form-control form-control-sm total" disabled placeholder="Total" step="0.01" value="${total}"></td>
                             <td>${span.outerHTML}</td>
@@ -620,6 +638,12 @@ function addProduct(...args) {
             parent.innerHTML += clon;
             contador++;
             numArt++;
+
+            //Limpiar campos
+            d.getElementById("cantidad").value = "";
+            d.getElementById("descuentoValue").value = "";
+            d.getElementById("precioTxt").value = "";
+            d.querySelectorAll('input[name="descuentoCheck"]:checked')[0].checked = false;
         } else {
             Swal.fire({
                 icon: 'error',
@@ -702,6 +726,7 @@ function guardarOrdenCompra() {
         form_data.ddlClientes = choicesClientes.getValue().value;
         form_data.vendedor = d.getElementById('vendedor').value;
         form_data.rol = d.getElementById('rol').value;
+        form_data.id_tipo_envio = choicesTip.getValue().value;
     });
 
     // recorrer tabla y almacenar los datos en array
