@@ -68,7 +68,7 @@
 
         .section p {
             margin: 5px 0;
-            font-size: 14px;
+            font-size: 12px;
         }
 
         .section span {
@@ -94,7 +94,7 @@
         }
 
         table td {
-            font-size: 13px;
+            font-size: 10px;
         }
 
        .totals-section {
@@ -172,49 +172,50 @@
 
 <body id="content">
     <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <img src="{{asset("/img/ibl.jpg")}}" alt="Logo Left" class="logo-left">
-            <img src="{{asset("/img/vikingo.png")}}" width="80" alt="Logo Right" class="logo-right">
-            <h2>IMPORTACIONES BLANDÓN L</h2>
-            <h2>KARLA GENOVEVA BLANDÓN MATAMOROS</h2>
-            <p>RUC: 0011211940019X</p>
-            <p>Importador Mayorista de Productos y Accesorios Ferreteros</p>
-            <p>Tel: 2223-9124 | 2268-5580 | Cel: 8537-6345</p>
-            <p>De los semaforos de la Ceibita, 3c al Norte, mano izquierda</p>
-            <p>Barrio Cuba, Managua</p>
-            <h3>ORDEN DE COMPRA</h2>
-        </div>
-
-        <!-- Order Information -->
-        <div class="info">
-            <div class="section">
-                <p id="fecha"><span>Fecha:</span> {{ date('d-m-Y', strtotime($ordenes[0]->fecha_orden)) }}</p>
-                <p><span>Código cliente:</span> {{ $ordenes[0]->codigo }}</p>
-                @if ($ordenes[0]->id_vendedor == 0)
-                    <p><span>Vendedor:</span> {{ $ordenes[0]->user_venta}}</p>
-                @else
-                    <p><span>Vendedor:</span> {{ $ordenes[0]->vendedor_nombre }}</p>
-                @endif
-                <p><span>Departamento:</span> {{ $ordenes[0]->departamento }}</p>
-                <p><span>Tipo/Venta:</span> {{ $ordenes[0]->tipo_venta }}</p>
+        <div>
+            <!-- Header -->
+            <div class="header">
+                <img src="{{asset("/img/ibl.jpg")}}" alt="Logo Left" class="logo-left">
+                <img src="{{asset("/img/vikingo.png")}}" width="80" alt="Logo Right" class="logo-right">
+                <h2>IMPORTACIONES BLANDÓN L</h2>
+                <h2>KARLA GENOVEVA BLANDÓN MATAMOROS</h2>
+                <p>RUC: 0011111940019X</p>
+                <p>Importador Mayorista de Productos y Accesorios Ferreteros</p>
+                <p>Tel: 2223-9124 | 2268-5580 | Cel: 8537-6345</p>
+                <p>De los semaforos de la Ceibita, 3c al Norte, mano izquierda</p>
+                <p>Barrio Cuba, Managua</p>
+                <h3>ORDEN DE COMPRA</h3>
             </div>
 
-            <!-- Customer Info -->
-            <div class="section">
-                <p id="orden"><span>Orden n°:</span> {{ 'OC_' . $ordenes[0]->id_vendedor . '_' . $ordenes[0]->id_orden }}</p>
-                <p><span>Nombre Comercial:</span> {{ $ordenes[0]->nombre_comercial }}</p>
-                <p><span>Dueño:</span> {{ $ordenes[0]->dueno }}</p>
-                <p><span>Municipio:</span> {{ $ordenes[0]->municipio_nombre }}</p>
-                <p><span>Datos adicionales:</span> {{ $ordenes[0]->datos_adicionales }}</p>
+            <!-- Order Information -->
+            <div class="info">
+                <div class="section">
+                    <p id="fecha"><span>Fecha:</span> {{ date('d-m-Y', strtotime($ordenes[0]->fecha_orden)) }}</p>
+                    <p><span>Código cliente:</span> {{ $ordenes[0]->codigo }}</p>
+                    @if ($ordenes[0]->id_vendedor == 0)
+                        <p><span>Vendedor:</span> {{ $ordenes[0]->user_venta}}</p>
+                    @else
+                        <p><span>Vendedor:</span> {{ $ordenes[0]->vendedor_nombre }}</p>
+                    @endif
+                    <p><span>Departamento:</span> {{ $ordenes[0]->departamento }}</p>
+                    <p><span>Tipo/Venta:</span> {{ $ordenes[0]->tipo_venta }}</p>
+                </div>
+
+                <!-- Customer Info -->
+                <div class="section">
+                    <p id="orden"><span>Orden n°:</span> {{ 'OC_' . $ordenes[0]->id_vendedor . '_' . $ordenes[0]->id_orden }}</p>
+                    <p><span>Nombre Comercial:</span> {{ $ordenes[0]->nombre_comercial }}</p>
+                    <p><span>Dueño:</span> {{ $ordenes[0]->dueno }}</p>
+                    <p><span>Municipio:</span> {{ $ordenes[0]->municipio_nombre }}</p>
+                    <p><span>Datos adicionales:</span> {{ $ordenes[0]->datos_adicionales }}</p>
+                </div>
             </div>
         </div>
-
         <!-- Product Table -->
-        <table class="products">
+        <table id="productos" class="products">
             <thead>
                 <tr>
-                    <th></th>
+                    <th>N°</th>
                     <th>Cantidad</th>
                     <th>Código</th>
                     <th>Descripción</th>
@@ -312,6 +313,7 @@ echo number_format($total, 2);
     </div>
     <script src="{{asset("/js/html2canvas.min.js")}}"></script>
     <script src="{{asset("/js/jspdf.min.js")}}"></script>
+    <script src="{{asset("/js/jspdf.plugin.autotable.min.js")}}"></script>
     <script>
         (function () {
             const { jsPDF } = window.jspdf;
@@ -320,22 +322,43 @@ echo number_format($total, 2);
             let fecha = document.getElementById('fecha').innerText;
             let filename = `Orden_de_Compra_${orden}_${fecha}.pdf`;
 
+            setTimeout(() => {
                 html2canvas(content, {
-                    allowTaint: true, // Permite capturar elementos tainted
-                    useCORS: true,    // Permite el uso de recursos externos (CORS)
-                    scale: 2,         // Escala la imagen (puedes ajustar la escala)
-                    logging: true,    // Activa los logs para depuración (opcional)
-                    scrollX: 0,       // Evita el desplazamiento horizontal
-                    scrollY: 0,       // Evita el desplazamiento vertical
-                    width: document.documentElement.scrollWidth,  // Ajusta el ancho de la captura
-                    height: document.documentElement.scrollHeight,
-                onrendered: function (canvas) { // En lugar de .then(), usa onrendered
-                    const doc = new jsPDF();
-                    const imgData = canvas.toDataURL('image/png');
-                    doc.addImage(imgData, 'PNG', 10, 10, 180, 0);
-                    doc.save(filename);
-                }
-            });
+                    allowTaint: true,
+                    useCORS: true,
+                    scale: 2,
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: content.scrollWidth,
+                    height: content.scrollHeight,
+                    onrendered: function (canvas) {
+                        const imgData = canvas.toDataURL("image/png");
+                        const imgWidth = 216; // Ancho Legal en mm
+                        const pageHeight = 356; // Alto Legal en mm
+                        const marginBottom = 10; // Margen inferior antes del salto de página
+                        const adjustedPageHeight = pageHeight - marginBottom; // Ajustamos altura usable
+                        const imgHeight = (canvas.height * imgWidth) / canvas.width; // Escalar la imagen proporcionalmente
+                        let heightLeft = imgHeight;
+                        let position = 0;
+
+                        const doc = new jsPDF("p", "mm", [216, 356]); // PDF en tamaño Legal
+
+                        // Agregar la primera imagen
+                        doc.addImage(imgData, "PNG", 10, position + 10, imgWidth - 20, imgHeight);
+                        heightLeft -= adjustedPageHeight;
+
+                        // Si el contenido es mayor al tamaño de una página, agregar más páginas
+                        while (heightLeft > 0) {
+                            position -= adjustedPageHeight;
+                            doc.addPage();
+                            doc.addImage(imgData, "PNG", 10, position + 10, imgWidth - 20, imgHeight);
+                            heightLeft -= adjustedPageHeight;
+                        }
+
+                        doc.save(filename);
+                    }
+                });
+            },800);
         })();
 
 

@@ -181,7 +181,7 @@ class APIController extends Controller
             $idVendedor = $request->input('idVendedor');
             $idRol = $request->input('idRol');
             $page = $request->input('page', 1); // Página actual
-            $limit = 50; // Cantidad de registros por página
+            $limit = 500; // Cantidad de registros por página
             $offset = ($page - 1) * $limit; // Offset
 
             $municipios = DB::table('clientes as c')
@@ -199,15 +199,19 @@ class APIController extends Controller
                 );
 
 
-             if ($idRol == "2") {
-                 $municipios->where('c.vendedor_asignado', $idVendedor);
-             }
+            if ($idRol == "2") {
+                //or c.vendedor_asignado = 0
+                $municipios->where('c.vendedor_asignado', $idVendedor);
+                $municipios->orWhere('c.codigo_cliente', '999');
+            }
 
             if($datos != null && isEmpty($datos)){
                 $municipios->where('c.nombre_actual', 'like', '%' . $datos . '%');
             }
+            //$municipios->where('c.codigo_cliente', 999);
 
-            $result = $municipios->offset($offset)->take($limit)->get();
+            // ->offset($offset)->take($limit)
+            $result = $municipios->get();
             $arr = [];
 
             foreach ($result as $key => $value) {
