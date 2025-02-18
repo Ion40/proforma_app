@@ -69,9 +69,24 @@
             api_pdf = api_pdf.replace(':id_orden', id_orden);
             let params = `scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=0,height=0,left=-500,top=-500`;
             var newWindow = open(api_pdf, 'PDF', params);
-            setTimeout(function () {
-                newWindow.close();
-            }, 5000);
+            newWindow.onload = function () {
+                setTimeout(function () {
+                    //obtener el ancho y alto del contenido
+                    let ancho = newWindow.document.body.scrollWidth;
+                    let alto = newWindow.document.body.scrollHeight;
+
+                    //calcular posicion para centrar en la pantalla
+                    let left = (screen.width - ancho) / 2;
+                    let top = (screen.height - alto) / 2;
+
+                    //redimensionar y mover la ventana
+                    newWindow.resizeTo(ancho, alto);
+                    newWindow.moveTo(left, top);
+                }, 500);
+            }
+            // setTimeout(function () {
+            //     newWindow.close();
+            // }, 5000);
         }
     </script>
 <script type="module" src="{{asset("/js/custom/orden_compra_lista.js")}}"></script>
