@@ -98,6 +98,11 @@ const choicesTip = new Choices(selectTip, {
     searchFloor: 4, // Buscar después de escribir al menos 2 caracteres
 });
 
+d.getElementById('date').addEventListener('change', (e) => {
+    const selectedDate = new Date(d.getElementById('date').value);
+    const formattedDate = selectedDate.toISOString().split('T')[0];
+    e.target.value = formattedDate;
+});
 
 d.addEventListener('DOMContentLoaded', () => {
     flatpickr(".flatpickr-minimum", {
