@@ -314,9 +314,10 @@
         api_pdf = api_pdf.replace(':id_orden', id_orden);
         let params = `scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=0,height=0,left=-500,top=-500`;
         var newWindow = open(api_pdf, 'PDF', params);
-        // setTimeout(function () {
-        //     newWindow.close();
-        // }, 3000);
+        setTimeout(function () {
+            newWindow.close();
+            location.reload();
+        }, 3000);
     }
 </script>
 <script type="module" src="{{asset("/js/custom/orden_compra.js")}}"></script>
