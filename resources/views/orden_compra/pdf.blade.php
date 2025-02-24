@@ -207,7 +207,8 @@
                     <p><span>Nombre Comercial:</span> {{ $ordenes[0]->nombre_comercial }}</p>
                     <p><span>Dueño:</span> {{ $ordenes[0]->dueno }}</p>
                     <p><span>Municipio:</span> {{ $ordenes[0]->municipio_nombre }}</p>
-                    <p><span>Datos adicionales:</span> {{ $ordenes[0]->datos_adicionales }}</p>
+                    {{-- <p><span>Datos adicionales:</span> {{ $ordenes[0]->datos_adicionales }}</p> --}}
+                    <p><span>Dirección:</span> {{ $ordenes[0]->direccion }}</p>
                 </div>
             </div>
         </div>

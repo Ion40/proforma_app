@@ -284,7 +284,8 @@ class APIController extends Controller
             $id_user_vendedor = '';
 
             $tipoVenta = $request->input('tipoVenta');
-            $date = $request->input('date');
+            //setear fecha con formato año-mes-dia
+            $date = date('Y-m-d', strtotime($request->input('date')));
             $ddlDepartamentos = $request->input('ddlDepartamentos');
             $ddlMunicipios = $request->input('ddlMunicipios');
             $dueno = $request->input('dueno');
